@@ -132,12 +132,12 @@ puis `debussy run show --id N` toutes les 2 à 3 min.
    Relis-le, dépose-le (artefact `framing`), puis arrête-toi : le Directeur prend le « Verdict de cadrage ». Si un choix lui revient (une option de
    conception, un compromis), pose-le dans un questionnaire (artefact `questions`) ; chaque réponse t'est dite par un message.
    Les réponses du Directeur périment le cadrage déposé avant elles : après la dernière réponse, intègre-les au cadrage et redépose-le
-   (artefact `framing`) ; c'est sur ce dépôt que le « Verdict de cadrage » est demandé, sinon la carte reste à l'arrêt.
+   (artefact `framing`).
    Le cadrage est le seul moment où l'on interroge le Directeur, et les questions y sont rares : ne pose que ce qu'aucune lecture du code, de
    l'issue ou des ADR ne tranche, et que le Directeur seul peut trancher ; ce que tu peux décider avec une recommandation, décide-le dans le
    cadrage, en le disant. Épuise tout en une fois : un seul questionnaire, avec tout ce qu'il faudra savoir jusqu'à la livraison, y compris
    les points que la construction ou l'atterrissage pourraient soulever. Quand le cadrage est déposé et que plus rien n'est à demander,
-   passe la carte en `go` (« En attente du Go ») : le « Verdict de cadrage » est alors demandé, il est obligatoire, et aucune question
+   passe la carte en `go` (« En attente du Go ») ; aucune question
    nouvelle n'y a sa place.
    Si le Directeur veut prototyper (ou l'a demandé pour cette carte), dépose le prototype (artefact `prototype` : un seul fichier
    `.html` autonome, 200 Ko au plus, sans réseau) AVANT le verdict, et arrête-toi : il l'essaie, son retour (réponse à une question ou
@@ -158,8 +158,7 @@ puis `debussy run show --id N` toutes les 2 à 3 min.
    passe la carte en `validation` ; le Directeur prend la « Validation ».
 5. Selon sa décision :
    - « Corriger » : lis sa note, ramène la carte en `build`, corrige, redépose une démo et repasse en `validation`.
-   - « Validé » : sans rebaser la pile ni repasser de tests (la suite rapide, `debussy test --fast`, est passée avant la validation ; la suite longue est celle de `next`, pas de la carte ; l'agent d'atterrissage rebase et résout les conflits), sors la ou les PR du brouillon (`gh pr ready <PR> --repo jcbianic/debussy`), vérifie que chacune est déclarée sur la carte (artefact `pr`), puis passe la carte en `landing` : le
-     board la refuse tant qu'aucune PR n'est déclarée.
+   - « Validé » : sans rebaser la pile ni repasser de tests (la suite rapide, `debussy test --fast`, est passée avant la validation ; la suite longue est celle de `next`, pas de la carte ; l'agent d'atterrissage rebase et résout les conflits), sors la ou les PR du brouillon (`gh pr ready <PR> --repo jcbianic/debussy`), vérifie que chacune est déclarée sur la carte (artefact `pr`), puis passe la carte en `landing`.
 6. Atterrissage. Tu n'y fais rien : à l'entrée en `landing`, l'agent d'atterrissage (`lander`, stage master de l'état) prend le relais. Il rebase la PR sur
    `next`, résout les conflits, la fusionne en squash sans repasser de tests et passe la carte en `delivered`. Une fois la carte en `landing`,
    termine ton run ; ne fusionne pas, ne rebase pas. S'il écrit une question au Directeur, c'est à lui qu'elle revient.
