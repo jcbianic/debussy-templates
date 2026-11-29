@@ -2,6 +2,8 @@
 
 Les images de `avatars/romanciers/` viennent de Wikimedia Commons, recadrées en carré (512 × 512) et converties en PNG ; aucune autre retouche.
 
+Les glyphes de `avatars/glyphes/` (16 pixel arts de 256 × 256) ont été créés pour ce dépôt, par script, sans œuvre ni source externe : rien à créditer.
+
 Les portraits de Vivaldi et ceux de la série `romanciers/` ont une provenance vérifiée (œuvres du domaine public). Les autres images sont publiées à la demande du Directeur, sans provenance vérifiée : ne les réutiliser qu'après avoir retrouvé leur origine.
 
 | Fichier | Agent | Œuvre | Auteur | Date | Source | Statut |

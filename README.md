@@ -39,6 +39,7 @@ La référence est le dernier tag publié de Debussy, aujourd'hui `v0.2.0-nightl
 
 - `avatars/musiciens/` : portraits de compositeurs et compositrices.
 - `avatars/romanciers/` : douze romancières et romanciers européens du XIXᵉ siècle (six et six), portraits du domaine public tirés de Wikimedia Commons, recadrés en carré : George Sand, Charlotte Brontë, George Eliot, Jane Austen, Elizabeth Gaskell, Marie d'Agoult, Balzac, Victor Hugo, Flaubert, Dickens, Tolstoï, Dostoïevski.
+- `avatars/glyphes/` : seize glyphes impersonnels en pixel 8 bits (256 × 256, sans visage), chacun évoquant une fonction : architecte, développeur, relecteur, testeur, designer, produit, orchestrateur, intendant, documentaliste, sécurité, données, opérations, rédacteur, analyste, support, livraison. Créés pour le dépôt, sans provenance externe.
 
 ## Palettes
 
@@ -73,4 +74,4 @@ Fermées. La branche `main` est réservée à son propriétaire (`.github/CODEOW
 
 ## Licence et crédits
 
-Les fichiers TOML et ce README sont sous licence MIT (voir `LICENSE`). Les images suivent leur propre licence ; `CREDITS.md` donne la provenance de chacune (œuvre, auteur, source, statut). Les portraits de Vivaldi et ceux de `avatars/romanciers/` ont une provenance vérifiée ; celle des autres avatars est signalée comme non vérifiée dans `CREDITS.md`.
+Les fichiers TOML et ce README sont sous licence MIT (voir `LICENSE`). Les images suivent leur propre licence ; `CREDITS.md` donne la provenance de chacune (œuvre, auteur, source, statut). Les portraits de Vivaldi et ceux de `avatars/romanciers/` ont une provenance vérifiée, et les glyphes de `avatars/glyphes/` n'en ont pas besoin (créés pour le dépôt) ; celle des autres avatars est signalée comme non vérifiée dans `CREDITS.md`.
