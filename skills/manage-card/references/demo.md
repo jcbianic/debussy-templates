@@ -1,6 +1,16 @@
 # Manifeste de démo (artefact `demo`)
 
-La démo se dépose **en un seul appel**, le manifeste et toutes les images ensemble :
+## La règle
+
+- Une capture est une image de la **console lancée**, page entière, prise au commit de la carte ; l'avant, sur sa base.
+- Jamais un visuel fabriqué : HTML rendu, schéma, tableau, sortie de commande mise en image. Un diagramme va en `architecture`.
+- La démo n'est exigée que si la carte change un écran (le Directeur peut aussi l'exiger). Sinon la preuve est en texte, au journal.
+- Les chiffres (métriques, mesures) vont au journal : `debussy card write --id <n> --kind progress "…"`. Jamais dans la démo.
+
+## Les deux voies de dépôt
+
+1. **Le type cite une recette** : `debussy card artifact --id <n> --type demo --run`. Pour une recette longue, `--run --detach`, puis `--job <N>` quand elle est finie. La recette écrit le manifeste et les images ; **ne réécris jamais à la main un manifeste qu'elle a écrit**.
+2. **Sinon**, le manifeste et toutes les images **en un seul appel** :
 
 `debussy card artifact --id <n> --type demo --file ${TMPDIR:-/tmp}/card-<n>/manifeste.toml --file ${TMPDIR:-/tmp}/card-<n>/<image>.png …`
 
@@ -26,5 +36,5 @@ description = "La liste des cartes : titre renommé"
 
 - `commit` en tête : le commit où les captures sont prises.
 - Un `[[shots]]` par image : `file`, `key`, `description`, `side` (`"before"` ou `"after"`), et `config` si ce n'est pas la configuration par défaut.
-- Pour une même `key`, l'avant et l'après sont pris au même commit.
+- Pour une même `key`, l'après est pris au commit de la carte, l'avant sur sa base.
 - Configuration par défaut : desktop, clair. Mobile ou sombre seulement si le changement les touche ; les axes que le board accepte sont dans sa déclaration du type `demo`.

@@ -43,7 +43,7 @@ Les réponses du Directeur périment ce que tu as déposé avant elles. Après l
 
 ### Démo
 
-`--type demo` : manifeste et images en un seul appel ; voir `references/demo.md`.
+`--type demo` : des captures de la console lancée, par `--run` quand le type cite une recette, sinon le manifeste et les images en un seul appel ; voir `references/demo.md`.
 
 ## Journal
 
