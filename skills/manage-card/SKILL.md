@@ -5,7 +5,7 @@ description: La mécanique de la CLI `debussy card` pour mener une carte : se r�
 
 # Mener une carte : la mécanique de la CLI
 
-Ce skill dit comment on se sert de la CLI. Il ne dit ni les transitions (`debussy card show --id <n>` liste celles qui sont permises et pourquoi les autres ne le sont pas), ni la procédure de ton board, ni git. Dans une commande, `<n>` est le numéro de la carte.
+Ce skill dit comment on se sert de la CLI. Il ne dit ni les transitions (`debussy card show --id <n>` s'ouvre sur les gates de la carte : une ligne par état devant elle), ni la procédure de ton board, ni git. Dans une commande, `<n>` est le numéro de la carte.
 
 ## Au réveil
 
@@ -22,6 +22,19 @@ Pour attendre (une délégation, le Directeur, une réponse), **termine ton run*
 Seule une ligne de journal de genre `question` fait « attendre le Directeur » : un `progress` qui dit « j'attends » ne le prévient pas. Pose une question seulement quand tu es bloqué sans voie sûre, puis termine ton run.
 
 Ne termine jamais ton run tant qu'un job à toi tourne.
+
+## Négocier une gate
+
+Une **gate** est l'entrée d'un état : ses conditions, que tiennent le handler, les sous-cartes ou le Directeur. `debussy card show --id <n>` s'ouvre sur une ligne par gate :
+
+`gate <état> « <libellé> »: open` ou `gate <état> « <libellé> »: held by <qui>: <ce qui manque>`
+
+où `<qui>` est `the handler`, `its sub-cards` ou `the Director` (plusieurs mains : une par `; `). Sous une gate tenue par le handler, les lignes indentées sont les descriptions des artefacts à déposer. Le board seul dit ce qu'il faut pour entrer dans un état : ni ton brief ni toi ne le récrivez, lis la ligne.
+
+- **`held by the handler`** : la gate est à toi. Dépose ce que la ligne nomme (la description du type d'artefact dit ce qu'il doit tenir), ou redépose ce que les réponses du Directeur ont périmé. Relis `card show` ; une fois la gate `open`, passe la carte : `debussy card state --id <n> --to <état>`.
+- **`held by the Director`** : un verdict ou des réponses sont attendus. Termine ton run. Le message de sa décision te dit quelle gate elle ouvre, ou qu'elle n'en ouvre aucune. Si le verdict est déjà pris et n'est pas vert, sa note et ton brief disent la suite.
+- **`held by its sub-cards`** : termine ton run ; le core te réveille quand la dernière finit.
+- **Déplacement refusé** (sortie 3) : ne le retente pas tel quel. Le refus dit ce qui manque : lis-le, puis agis sur la gate. Un état absent des lignes `gate` n'est pas devant la carte : son `from` ne le permet pas d'ici.
 
 ## Déposer un artefact
 
