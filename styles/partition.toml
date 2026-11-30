@@ -1,0 +1,13 @@
+name = "Partition"
+base = "orbite"
+radius = 10
+panel-radius = 10
+title-size = 26
+title-weight = 500
+title-case = "none"
+density = 1.2
+font-ui = "Schibsted Grotesk"
+font-display = "Newsreader"
+elevation = "flat"
+texture = "none"
+glass = false

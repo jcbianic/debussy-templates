@@ -1,0 +1,14 @@
+name = "Contraste"
+base = "orbite"
+radius = 6
+panel-radius = 6
+title-size = 34
+title-weight = 800
+title-case = "uppercase"
+density = 1.1
+font-ui = "Archivo"
+font-display = "Archivo"
+elevation = "hard"
+texture = "grid"
+texture-size = 18
+glass = false

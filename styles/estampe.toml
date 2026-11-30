@@ -1,0 +1,13 @@
+name = "Estampe"
+base = "orbite"
+radius = 0
+panel-radius = 0
+title-size = 36
+title-weight = 800
+title-case = "uppercase"
+density = 1.0
+font-ui = "Schibsted Grotesk"
+font-display = "Big Shoulders"
+elevation = "hard"
+texture = "grain"
+glass = false
