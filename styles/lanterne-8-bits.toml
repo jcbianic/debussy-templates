@@ -1,5 +1,5 @@
 name = "Lanterne 8 bits"
-base = "estampe"
+base = "orbite"
 radius = 0
 panel-radius = 0
 title-size = 24

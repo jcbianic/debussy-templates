@@ -1,0 +1,13 @@
+name = "Strip"
+base = "orbite"
+radius = 3
+panel-radius = 3
+title-size = 26
+title-weight = 600
+title-case = "none"
+density = 1.0
+font-ui = "Schibsted Grotesk"
+font-display = "Schibsted Grotesk"
+elevation = "flat"
+texture = "none"
+glass = false

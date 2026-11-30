@@ -46,12 +46,22 @@ La référence est le dernier tag publié de Debussy, aujourd'hui `v0.2.0-nightl
 
 - `palettes/lanterne-8-bits.toml` : la nuit de la lanterne, indigo et or ; papier crème en clair.
 - `palettes/la-mer.toml` : estampe bleu de Prusse, vermillon et écume, nettement distincte de la palette Estampe livrée avec Debussy.
+- `palettes/clavier.toml`, `contraste.toml`, `estampe.toml`, `partition.toml`, `strip.toml` : les palettes que le cœur livrait avant d'être réduit à son seul skin, Orbite. Mêmes couleurs, en clair et en sombre.
 
 Dans chacune, « humain » est éloigné de « échec », et le texte et les états gardent un contraste d'au moins 4,5:1 sur le fond et la surface, en clair comme en sombre. Les palettes se tirent depuis la Bibliothèque d'une instance en `nightly.12` ou plus récente, puis se choisissent dans Apparence.
 
 ## Styles
 
-- `styles/lanterne-8-bits.toml` : le style pixel de Lanterne, sur la base `estampe` : trait d'un pixel, panneaux carrés, titres en capitales monospace, ombre dure de 4 px, trame de 8 px. Il va avec la palette du même nom, sans en dépendre.
+Tous les styles se posent sur la base `orbite`, le seul style que le cœur livre.
+
+- `styles/lanterne-8-bits.toml` : le style pixel de Lanterne : trait d'un pixel, panneaux carrés, titres en capitales monospace, ombre dure de 4 px, trame de 8 px. Il va avec la palette du même nom, sans en dépendre.
+- `styles/clavier.toml` : des objets que l'on tient : touches à lèvre, coins arrondis (Rubik).
+- `styles/contraste.toml` : néo-brutaliste : ombres dures, grands titres en capitales (Archivo).
+- `styles/estampe.toml` : l'affiche sérigraphiée : angles droits, ombre dure, papier grainé, titres en capitales condensées (Big Shoulders).
+- `styles/partition.toml` : éditorial et calme : titres en empattement (Newsreader), aéré, à plat.
+- `styles/strip.toml` : dense, presque carré, à plat.
+
+Un style ne dit pas de CSS : certains traits du CSS d'origine n'ont pas de clé (épaisseur du trait de 2 px de `contraste`, trame de points de `contraste`, lèvre de 4 px des touches de `clavier`, graisse et espacement des étiquettes). Ils reviennent à la base `orbite` ou à l'approximation la plus proche.
 
 ## Skills et boards
 

@@ -1,0 +1,13 @@
+name = "Clavier"
+base = "orbite"
+radius = 8
+panel-radius = 18
+title-size = 28
+title-weight = 600
+title-case = "none"
+density = 1.1
+font-ui = "Rubik"
+font-display = "Rubik"
+elevation = "lip"
+texture = "none"
+glass = false
