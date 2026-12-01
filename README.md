@@ -33,7 +33,7 @@ Only the default branch counts: there is no branch per Debussy version.
 
 ## Compatibility
 
-The reference is Debussy's latest published tag, today `v0.2.0-nightly.12`. Styles can only be pulled with the first nightly that contains card 166 (#977): no tag contains it yet, `nightly.12` neither. A template cites a `debussy …` command only once it is published in this reference.
+The reference is Debussy's latest published tag, today `v0.2.0-nightly.15`. Styles can only be pulled with the first nightly that contains card 166 (#977): no tag contains it yet, `nightly.12` neither. A template cites a `debussy …` command only once it is published in this reference.
 
 ## Avatars
 
@@ -48,7 +48,7 @@ The reference is Debussy's latest published tag, today `v0.2.0-nightly.12`. Styl
 - `palettes/la-mer.toml`: Prussian-blue print, vermilion and sea foam, clearly distinct from the Estampe palette shipped with Debussy.
 - `palettes/clavier.toml`, `contraste.toml`, `estampe.toml`, `partition.toml`, `strip.toml`: the palettes the core shipped before being reduced to its single skin, Orbite. Same colors, in light and dark.
 
-In each one, "human" is kept far from "failure", and text and states keep a contrast of at least 4.5:1 on the ground and the surface, in light and dark alike. Palettes are pulled from the Bibliothèque of an instance on `nightly.12` or newer, then chosen in Apparence.
+In each one, "human" is kept far from "failure", and text and states keep a contrast of at least 4.5:1 on the ground and the surface, in light and dark alike. Palettes are pulled from the Bibliothèque of an instance on `nightly.15` or newer, then chosen in Apparence.
 
 ## Styles
 
@@ -69,7 +69,8 @@ A style carries no CSS: some traits of the original CSS have no key (the 2 px st
 - `skills/manage-board/`: a skill on configuring a board (states, team, appearance, card types, steward) with `debussy board`: read, validate (`board check`), then edit; also how to adapt an existing workflow.
 - `skills/manage-agent/`: a skill on agents with `debussy agent` (`list`, `show`, `create`, `merge`) and the format of `agents/<word>.toml`.
 - `skills/fix-instance/`: a skill for putting an instance back in order (unreadable agents, invalid board, missing skills, change not picked up): read, diagnose, repair with the narrowest gesture, verify; the ledger is out of scope.
-- `agents/instance-steward.toml`: the instance's steward (Satie persona, faceless): it carries `fix-instance` and repairs with narrow, verified gestures; it has neither the ledger nor irreversible acts.
+- `skills/remonter-a-debussy/`: a skill to carry a need to the Debussy product as a GitHub issue: the ladder (use, version, config, extension, product) with a proof per rung, an allow-list check, a draft the user reads at a gate before anything is published. `references/board-type.md` gives the `upstream` card type to add to the instance's own board; needs `v0.2.0-nightly.15` (`card request`).
+- `agents/instance-steward.toml`: the instance's steward (Satie persona, faceless): it carries `fix-instance` and `remonter-a-debussy`, repairs with narrow, verified gestures, and is the handler of the `upstream` type; it has neither the ledger nor irreversible acts.
 - `boards/`: two example boards, `tailles.toml` and `debussy-product.toml`. The latter keeps the old form of the format: `debussy board check --file` accepts it but reports fields to migrate.
 
 The other skills the agents cite show as "missing" when pulling until their source is plugged in. They are public:
