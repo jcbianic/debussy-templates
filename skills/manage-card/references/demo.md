@@ -1,30 +1,30 @@
-# Manifeste de démo (artefact `demo`)
+# Demo manifest (artifact `demo`)
 
-La démo se dépose **en un seul appel**, le manifeste et toutes les images ensemble :
+Deposit the demo **in a single call**, the manifest and all the images together:
 
 `debussy card artifact --id <n> --type demo --file ${TMPDIR:-/tmp}/card-<n>/manifeste.toml --file ${TMPDIR:-/tmp}/card-<n>/<image>.png …`
 
-Deux dépôts au même commit font une version. La PR est déjà ouverte en brouillon depuis `build` : dépose la démo quand la construction est finie, avant de passer en `validation`.
+Two deposits at the same commit make one version. The PR has been open as a draft since `build`: deposit the demo when the build is finished, before moving to `validation`.
 
-## Le manifeste
+## The manifest
 
 ```toml
-commit = "<commit où les captures sont prises>"
+commit = "<commit where the screenshots are taken>"
 
 [[shots]]
 file = "avant-liste.png"
 key = "liste"
 side = "before"
-description = "La liste des cartes : titre tronqué"
+description = "The card list: truncated title"
 
 [[shots]]
 file = "apres-liste.png"
 key = "liste"
 side = "after"
-description = "La liste des cartes : titre renommé"
+description = "The card list: renamed title"
 ```
 
-- `commit` en tête : le commit où les captures sont prises.
-- Un `[[shots]]` par image : `file`, `key`, `description`, `side` (`"before"` ou `"after"`), et `config` si ce n'est pas la configuration par défaut.
-- Pour une même `key`, l'avant et l'après sont pris au même commit.
-- Configuration par défaut : desktop, clair. Mobile ou sombre seulement si le changement les touche ; les axes que le board accepte sont dans sa déclaration du type `demo`.
+- `commit` at the top: the commit where the screenshots are taken.
+- One `[[shots]]` per image: `file`, `key`, `description`, `side` (`"before"` or `"after"`), and `config` if it is not the default configuration.
+- For the same `key`, the before and the after are taken at the same commit.
+- Default configuration: desktop, light. Mobile or dark only if the change touches them; the axes the board accepts are in its declaration of the `demo` type.

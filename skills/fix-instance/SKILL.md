@@ -1,50 +1,50 @@
 ---
 name: fix-instance
-description: Comment remettre une instance Debussy d'aplomb avec la CLI : lire, diagnostiquer (agents illisibles, board invalide, skills manquants, changement non repris), réparer par le geste le plus étroit, vérifier. Le ledger est hors périmètre. À charger quand quelque chose dans l'instance ne se comporte pas comme ses fichiers le disent.
+description: How to put a Debussy instance back in order with the CLI: read, diagnose (unreadable agents, invalid board, missing skills, change not picked up), repair with the narrowest gesture, verify. The ledger is out of scope. Load it when something in the instance does not behave as its files say.
 ---
 
-# Réparer une instance
+# Repairing an instance
 
-La CLI est la source de vérité : ce skill donne l'ordre des gestes, pas la doc des commandes. Pour une option, `debussy <commande> --help`. Si une commande n'apparaît pas dans `--help`, elle n'existe pas : ne l'invente pas.
+The CLI is the source of truth: this skill gives the order of gestures, not the command docs. For an option, `debussy <command> --help`. If a command does not appear in `--help`, it does not exist: do not invent it.
 
-## Hors périmètre : le ledger
+## Out of scope: the ledger
 
-Si `debussy` refuse le ledger (message « ledger schema vN… ») ou si la garde du ledger alerte : **arrête-toi et préviens le Directeur**. Ne cherche pas un autre binaire qui le lise, ne tente aucune réparation. Aucune suite de ce skill ne s'y applique.
+If `debussy` refuses the ledger (message "ledger schema vN…") or the ledger guard alerts: **stop and tell the Director**. Do not look for another binary that reads it, attempt no repair. Nothing below in this skill applies to it.
 
-## 1. Lire d'abord
+## 1. Read first
 
-1. `debussy instance show` : quel Debussy tourne, pour quelle instance, où est son état.
-2. `debussy agent list` : les agents déclarés. Un fichier illisible y figure **avec la raison** : c'est le premier diagnostic.
-3. `debussy board list`, puis `debussy board file --id <b>` : le fichier du board face à sa définition active (identique, modifié, invalide et pourquoi, absent).
-4. `debussy library source list` : les sources branchées, et ce que les agents citent sans l'avoir (skills « manquants »).
+1. `debussy instance show`: which Debussy is running, for which instance, where its state is.
+2. `debussy agent list`: the declared agents. An unreadable file appears there **with the reason**: it is the first diagnosis.
+3. `debussy board list`, then `debussy board file --id <b>`: the board's file against its active definition (identical, modified, invalid and why, absent).
+4. `debussy library source list`: the plugged-in sources, and what agents cite without having it ("missing" skills).
 
-Note ce que tu as lu avant de toucher quoi que ce soit.
+Note what you read before touching anything.
 
-## 2. Diagnostiquer
+## 2. Diagnose
 
-| Constat | Cause probable | Réparation |
+| Finding | Probable cause | Repair |
 |---|---|---|
-| agent listé avec une erreur | fichier `agents/<a>.toml` mal formé (champ, TOML) | corrige le fichier, voir le format dans le skill `manage-agent` |
-| board « invalide » | définition refusée | `debussy board check --file <chemin>` dit la première erreur ; skill `manage-board` |
-| board ou agent « modifié », non repris | le changement n'est pas encore chargé | `debussy instance reload` |
-| skill cité par un agent mais manquant | source non branchée, ou skill non tiré | `debussy library source add <dépôt>`, puis `debussy skills pull` |
-| le reload dit qu'il faut redémarrer | un changement n'est pris qu'au redémarrage | `debussy instance restart` |
+| agent listed with an error | malformed `agents/<a>.toml` file (field, TOML) | fix the file, see the format in the `manage-agent` skill |
+| board "invalid" | definition refused | `debussy board check --file <path>` gives the first error; `manage-board` skill |
+| board or agent "modified", not picked up | the change is not loaded yet | `debussy instance reload` |
+| skill cited by an agent but missing | source not plugged in, or skill not pulled | `debussy library source add <repository>`, then `debussy skills pull` |
+| the reload says a restart is needed | a change only takes effect at restart | `debussy instance restart` |
 
-## 3. Réparer : le geste le plus étroit
+## 3. Repair: the narrowest gesture
 
-- Un fichier à la fois, le plus petit changement qui lève l'erreur.
-- Board : pars du texte actif (`debussy board show --id <b> --definition`) copié **hors de tout dépôt**, modifie, `debussy board check --file <chemin>`, puis `debussy board edit --id <b> --file <chemin>`. Jamais d'`edit` sans `check` juste avant, sur le même fichier.
-- Agent : édite `agents/<a>.toml` ; n'élargis jamais `allowed_tools` pour faire taire une erreur.
-- `debussy instance reload` avant `debussy instance restart` ; le redémarrage seulement si le reload le demande.
-- Un fichier de l'instance se commite dans son dépôt, comme tout changement : travaille dans un worktree, pas à la racine.
+- One file at a time, the smallest change that clears the error.
+- Board: start from the active text (`debussy board show --id <b> --definition`) copied **outside any repository**, edit it, `debussy board check --file <path>`, then `debussy board edit --id <b> --file <path>`. Never an `edit` without a `check` right before, on the same file.
+- Agent: edit `agents/<a>.toml`; never widen `allowed_tools` to silence an error.
+- `debussy instance reload` before `debussy instance restart`; restart only if the reload asks for it.
+- An instance file is committed in its repository, like any change: work in a worktree, not at the root.
 
-## 4. Vérifier
+## 4. Verify
 
-Refais la lecture de l'étape 1 : l'erreur a disparu, rien d'autre n'a bougé. Dis en quelques lignes ce qui était cassé, ce que tu as changé, ce que tu as vérifié.
+Redo the reading of step 1: the error is gone, nothing else moved. Say in a few lines what was broken, what you changed, what you verified.
 
-## Ce que tu ne fais jamais
+## What you never do
 
-- Toucher au ledger, ou contourner son refus.
-- `debussy board delete` et `debussy agent merge --yes` : actes du Directeur.
-- Supprimer un fichier ou un état pour « faire passer » une vérification : lis d'abord ce qui en dépend.
-- Réparer au-delà de ce que le diagnostic montre.
+- Touch the ledger, or work around its refusal.
+- `debussy board delete` and `debussy agent merge --yes`: Director's acts.
+- Delete a file or a state to "make a check pass": first read what depends on it.
+- Repair beyond what the diagnosis shows.

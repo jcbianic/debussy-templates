@@ -1,5 +1,5 @@
-# Lanterne 8 bits : la nuit de la lanterne en pixel art, indigo et or ; papier crème en clair.
-# Données seulement (ADR 0093, D6) : aucun style ni CSS, les jetons composés sont ceux de la console.
+# Lanterne 8 bits: the lantern night in pixel art, indigo and gold; cream paper in light mode.
+# Data only (ADR 0093, D6): no style, no CSS; composite tokens are the console's.
 
 name = "Lanterne 8 bits"
 
@@ -10,13 +10,13 @@ surface = "#fbf6e9"
 sunk = "#eee6d2"
 raised = "#fdfbf4"
 docked = "#fdfbf4"
-# Encres et lignes
+# Inks and lines
 ink = "#1a1c3a"
 ink2 = "#3d4270"
 ink3 = "#5d6285"
 line = "#d8d0bc"
 line2 = "#a9a590"
-# Accent et états
+# Accent and states
 accent = "#2a3470"
 on-accent = "#fbf6e9"
 human = "#7b3fa6"
@@ -35,7 +35,7 @@ rail-ok = "#7fe0b8"
 rail-warn = "#ffd166"
 rail-bad = "#ff9a9a"
 rail-info = "#a8d0ff"
-# Humain, logo, échec plein, voiles et ombres
+# Human, logo, solid failure, veils and shadows
 human-on = "#fbf6e9"
 logo-tile = "#fbf6e9"
 bad-solid = "#b0262a"
@@ -44,7 +44,7 @@ scrim = "rgb(14 18 48 / 0.55)"
 shadow = "rgb(26 28 58 / 0.35)"
 logo-ring = "rgb(251 246 233 / 0.35)"
 drawer-shadow = "rgb(14 18 48 / 0.5)"
-# Rôles
+# Roles
 role-director = "#3d4270"
 role-none = "#5d6285"
 role-1 = "#3a46a8"
@@ -54,7 +54,7 @@ role-4 = "#12666a"
 role-5 = "#1d6b50"
 role-6 = "#a8480f"
 role-7 = "#7a5a00"
-# Teintes
+# Hues
 tint-red = "#b0262a"
 tint-orange = "#a8480f"
 tint-yellow = "#7a5a00"
@@ -64,7 +64,7 @@ tint-blue = "#2c5b94"
 tint-violet = "#6a3a9c"
 tint-pink = "#a8307a"
 tint-on = "#fbf6e9"
-# Familles
+# Families
 family = "#6a3a9c"
 family-2 = "#12666a"
 
@@ -75,13 +75,13 @@ surface = "#1a2150"
 sunk = "#05071b"
 raised = "#222a57"
 docked = "#222a57"
-# Encres et lignes
+# Inks and lines
 ink = "#f4ecd6"
 ink2 = "#b8c0e8"
 ink3 = "#9199c0"
 line = "#353d65"
 line2 = "#5a627e"
-# Accent et états
+# Accent and states
 accent = "#ffc96b"
 on-accent = "#1a2150"
 human = "#c9a2ff"
@@ -100,7 +100,7 @@ rail-ok = "#5fd3a8"
 rail-warn = "#ffd166"
 rail-bad = "#ff6b6b"
 rail-info = "#8ec5ff"
-# Humain, logo, échec plein, voiles et ombres
+# Human, logo, solid failure, veils and shadows
 human-on = "#1a1040"
 logo-tile = "#f4ecd6"
 bad-solid = "#ff6b6b"
@@ -109,7 +109,7 @@ scrim = "rgb(3 4 16 / 0.65)"
 shadow = "rgb(0 0 0 / 0.5)"
 logo-ring = "rgb(244 236 214 / 0.3)"
 drawer-shadow = "rgb(0 0 0 / 0.65)"
-# Rôles
+# Roles
 role-director = "#b8c0e8"
 role-none = "#9199c0"
 role-1 = "#8ea0ff"
@@ -119,7 +119,7 @@ role-4 = "#6fd8d0"
 role-5 = "#5fd3a8"
 role-6 = "#ff9d5c"
 role-7 = "#ffd166"
-# Teintes
+# Hues
 tint-red = "#ff6b6b"
 tint-orange = "#ff9d5c"
 tint-yellow = "#ffd166"
@@ -129,6 +129,6 @@ tint-blue = "#8ec5ff"
 tint-violet = "#c9a2ff"
 tint-pink = "#ff8ac0"
 tint-on = "#0e1230"
-# Familles
+# Families
 family = "#c9a2ff"
 family-2 = "#6fd8d0"

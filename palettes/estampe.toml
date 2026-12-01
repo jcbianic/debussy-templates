@@ -1,5 +1,5 @@
-# Estampe : encre bleue et rose fluo sur papier crème le jour, sur fond sombre la nuit ; reprise de la palette du même nom du paquet.
-# Données seulement (ADR 0093, D6) : aucun style ni CSS, les jetons composés sont ceux de la console.
+# Estampe: blue ink and fluorescent pink on cream paper by day, on a dark ground by night; carried over from the package palette of the same name.
+# Data only (ADR 0093, D6): no style, no CSS; composite tokens are the console's.
 
 name = "Estampe"
 
@@ -10,13 +10,13 @@ surface = "#f7f2e6"
 sunk = "#e5dbc5"
 raised = "#fbf8f0"
 docked = "#fbf8f0"
-# Encres et lignes
+# Inks and lines
 ink = "#172648"
 ink2 = "#36456a"
 ink3 = "#4a5779"
 line = "rgb(29 79 160 / .26)"
 line2 = "rgb(29 79 160 / .5)"
-# Accent et états
+# Accent and states
 accent = "#1d4fa0"
 on-accent = "#fbf8f0"
 human = "#b0135a"
@@ -35,7 +35,7 @@ rail-ok = "#a9ecc4"
 rail-warn = "#ffd166"
 rail-bad = "#ffc2d0"
 rail-info = "#d6e6ff"
-# Humain, logo, échec plein, voiles et ombres
+# Human, logo, solid failure, veils and shadows
 human-on = "#ffffff"
 logo-tile = "#fbf8f0"
 bad-solid = "#b3202f"
@@ -44,7 +44,7 @@ scrim = "rgb(23 38 72 / .45)"
 shadow = "rgb(23 38 72 / .3)"
 logo-ring = "rgb(251 248 240 / .35)"
 drawer-shadow = "rgb(23 38 72 / .45)"
-# Rôles
+# Roles
 role-director = "#36456a"
 role-none = "#5a6584"
 role-1 = "#1d4fa0"
@@ -54,7 +54,7 @@ role-4 = "#0e7490"
 role-5 = "#1f6b45"
 role-6 = "#b8501a"
 role-7 = "#7a5a00"
-# Teintes
+# Hues
 tint-red = "#b3202f"
 tint-orange = "#ad4512"
 tint-yellow = "#7a5a00"
@@ -64,7 +64,7 @@ tint-blue = "#1d4fa0"
 tint-violet = "#5a3a9a"
 tint-pink = "#b0135a"
 tint-on = "#fbf8f0"
-# Familles
+# Families
 family = "#5a3a9a"
 family-2 = "#146a6a"
 
@@ -75,13 +75,13 @@ surface = "#1b1e27"
 sunk = "#101218"
 raised = "#222632"
 docked = "#222632"
-# Encres et lignes
+# Inks and lines
 ink = "#f2ead8"
 ink2 = "#c9c2b1"
 ink3 = "#a8a294"
 line = "rgb(242 234 216 / .16)"
 line2 = "rgb(242 234 216 / .32)"
-# Accent et états
+# Accent and states
 accent = "#86a9ff"
 on-accent = "#0b1530"
 human = "#ff7cc4"
@@ -100,7 +100,7 @@ rail-ok = "#a9ecc4"
 rail-warn = "#ffd166"
 rail-bad = "#ffc2d0"
 rail-info = "#d6e6ff"
-# Humain, logo, échec plein, voiles et ombres
+# Human, logo, solid failure, veils and shadows
 human-on = "#1f0716"
 logo-tile = "#f2ead8"
 bad-solid = "#ff8593"
@@ -109,7 +109,7 @@ scrim = "rgb(0 0 0 / .6)"
 shadow = "rgb(0 0 0 / .35)"
 logo-ring = "rgb(242 234 216 / .3)"
 drawer-shadow = "rgb(0 0 0 / .5)"
-# Rôles
+# Roles
 role-director = "#c9c2b1"
 role-none = "#a8a294"
 role-1 = "#86a9ff"
@@ -119,7 +119,7 @@ role-4 = "#79c3e8"
 role-5 = "#7fd6a3"
 role-6 = "#ff9a62"
 role-7 = "#e8c95a"
-# Teintes
+# Hues
 tint-red = "#ff8593"
 tint-orange = "#ff9d6b"
 tint-yellow = "#e8c95a"
@@ -129,6 +129,6 @@ tint-blue = "#86a9ff"
 tint-violet = "#b9a2f2"
 tint-pink = "#ff7cc4"
 tint-on = "#14161d"
-# Familles
+# Families
 family = "#b9a2f2"
 family-2 = "#6fd0c8"

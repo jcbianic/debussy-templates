@@ -1,5 +1,5 @@
-# La Mer : estampe bleu de Prusse, vermillon et écume ; distincte de la palette Estampe du paquet.
-# Données seulement (ADR 0093, D6) : aucun style ni CSS, les jetons composés sont ceux de la console.
+# La Mer: Prussian-blue print, vermilion and sea foam; distinct from the package's Estampe palette.
+# Data only (ADR 0093, D6): no style, no CSS; composite tokens are the console's.
 
 name = "La Mer"
 
@@ -10,13 +10,13 @@ surface = "#e0edf4"
 sunk = "#aec7d6"
 raised = "#f2f8fb"
 docked = "#f2f8fb"
-# Encres et lignes
+# Inks and lines
 ink = "#04252e"
 ink2 = "#1d4a5e"
 ink3 = "#3a5a6a"
 line = "#a3bfce"
 line2 = "#6c8ea1"
-# Accent et états
+# Accent and states
 accent = "#00566f"
 on-accent = "#f2f8fb"
 human = "#a52c02"
@@ -35,7 +35,7 @@ rail-ok = "#7fe0c8"
 rail-warn = "#f4dc52"
 rail-bad = "#ff9fb3"
 rail-info = "#a8d0ff"
-# Humain, logo, échec plein, voiles et ombres
+# Human, logo, solid failure, veils and shadows
 human-on = "#ffffff"
 logo-tile = "#f2f8fb"
 bad-solid = "#6c0a30"
@@ -44,7 +44,7 @@ scrim = "rgb(4 22 32 / 0.5)"
 shadow = "rgb(8 32 47 / 0.3)"
 logo-ring = "rgb(246 250 251 / 0.35)"
 drawer-shadow = "rgb(4 22 32 / 0.45)"
-# Rôles
+# Roles
 role-director = "#1d4a5e"
 role-none = "#3a5a6a"
 role-1 = "#00566f"
@@ -54,7 +54,7 @@ role-4 = "#2563a8"
 role-5 = "#06604f"
 role-6 = "#6c0a30"
 role-7 = "#645100"
-# Teintes
+# Hues
 tint-red = "#6c0a30"
 tint-orange = "#a8440b"
 tint-yellow = "#645100"
@@ -64,7 +64,7 @@ tint-blue = "#00566f"
 tint-violet = "#5b3d9a"
 tint-pink = "#a02a73"
 tint-on = "#f2f8fb"
-# Familles
+# Families
 family = "#5b3d9a"
 family-2 = "#0a6670"
 
@@ -75,13 +75,13 @@ surface = "#0d3446"
 sunk = "#01141c"
 raised = "#154457"
 docked = "#154457"
-# Encres et lignes
+# Inks and lines
 ink = "#e8f6f2"
 ink2 = "#a6c8d0"
 ink3 = "#80a3ae"
 line = "#245062"
 line2 = "#437587"
-# Accent et états
+# Accent and states
 accent = "#7fd4e6"
 on-accent = "#031f2b"
 human = "#ff9f5e"
@@ -100,7 +100,7 @@ rail-ok = "#5fd8b8"
 rail-warn = "#f4dc52"
 rail-bad = "#ff6c96"
 rail-info = "#8fb4ff"
-# Humain, logo, échec plein, voiles et ombres
+# Human, logo, solid failure, veils and shadows
 human-on = "#2a0f05"
 logo-tile = "#e8f6f2"
 bad-solid = "#ff6c96"
@@ -109,7 +109,7 @@ scrim = "rgb(1 10 16 / 0.65)"
 shadow = "rgb(0 0 0 / 0.5)"
 logo-ring = "rgb(232 246 242 / 0.3)"
 drawer-shadow = "rgb(0 0 0 / 0.65)"
-# Rôles
+# Roles
 role-director = "#a6c8d0"
 role-none = "#80a3ae"
 role-1 = "#7fd4e6"
@@ -119,7 +119,7 @@ role-4 = "#8fb4ff"
 role-5 = "#5fd8b8"
 role-6 = "#ff6c96"
 role-7 = "#f4dc52"
-# Teintes
+# Hues
 tint-red = "#ff6c96"
 tint-orange = "#ff9a62"
 tint-yellow = "#f4dc52"
@@ -129,6 +129,6 @@ tint-blue = "#8fb4ff"
 tint-violet = "#c3a6ff"
 tint-pink = "#ff8ac8"
 tint-on = "#06101f"
-# Familles
+# Families
 family = "#c3a6ff"
 family-2 = "#7fd4e6"
