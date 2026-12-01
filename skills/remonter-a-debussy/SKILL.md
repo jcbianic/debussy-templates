@@ -28,7 +28,7 @@ For each rung, find the evidence and say it on screen. A rung is ruled out only 
 
 ### 2. Look for an open request
 
-`debussy card list --board <self> --open`, and read the titles of the `upstream` cards. If one covers the same need, create nothing: name that card (`#<n>`) to the user and stop.
+`debussy card list --board <self> --open --json`, and read the title and brief of the cards whose `type` is `upstream`. If one covers the same need, create nothing: name that card (`#<n>`) to the user and stop.
 
 ### 3. Open the card
 
@@ -53,7 +53,7 @@ Your brief gives the channel. On waking, read the card (`manage-card`: `debussy 
 ### 2. Write the draft: two files
 
 In `${TMPDIR:-/tmp}/card-<n>/`:
-- `title.txt`: one line, the need in glossary words (`docs/GLOSSARY.md` of the product when you have it). For a comment: leave it empty or omit it.
+- `title.txt`: one line, the need in glossary words (`docs/GLOSSARY.md` of the product when you have it). For a comment: the title of the issue you comment.
 - `body.md`: the template of `references/draft.md`.
 
 The title is part of what the user reads: it is deposited with the body.
@@ -82,7 +82,7 @@ Look with `grep -nE` on the two files (paths, `://`, `@`, backticks, the instanc
 - **Revise** (with a note): redraft following the note, run the check again, deposit a new version of `draft`, end your run. No issue is opened.
 - **Drop**: move the card to its failure end state (`closed`), say so in one line.
 - **Publish**: you publish **what the user read, never your memory of it**:
-  1. `debussy card artifact --id <n> --type draft --show` into a working folder; write `title.txt` and `body.md` from it exactly (see the note on the output format in `references/draft.md`), and publish those files.
+  1. Read the draft back into a new working folder, exactly as deposited (`references/draft.md`, "Reading the draft back"), and publish those files.
   2. New issue: `gh issue create -R <channel> --title "$(cat <folder>/title.txt)" --body-file <folder>/body.md`.
      Duplicate: `gh issue comment <number> -R <channel> --body-file <folder>/body.md`.
   3. `gh` prints the URL. Deposit it: `debussy card artifact --id <n> --type issue --url <URL> --title "<title>"` (for a comment, the URL of the issue commented). Then `debussy card state --id <n> --to filed`.

@@ -69,7 +69,7 @@ Reformulée par le steward d'une instance Debussy, validée par son utilisateur.
 
 ## Variant « comment »
 
-When an issue already states the need, the draft is a comment on it: no `title.txt`, and a `body.md` with only what this instance adds.
+When an issue already states the need, the draft is a comment on it: `title.txt` holds the title of that issue, and `body.md` only what this instance adds. Two files, as for a new issue, so the draft reads back the same way.
 
 ```
 ### Besoin
@@ -87,4 +87,12 @@ Same allow-list, same gate. The artifact `issue` then holds the URL of the exist
 
 ## Reading the draft back
 
-`debussy card artifact --id <n> --type draft --show` prints the files of the last version. Write each back to its own file exactly as printed, and publish those files.
+`debussy card artifact --id <n> --type draft --show` prints each file of the last version under a header line `== <name> ==`. Split it into a fresh folder, then publish those files and nothing else:
+
+```sh
+mkdir -p ${TMPDIR:-/tmp}/card-<n>/publish
+debussy card artifact --id <n> --type draft --show \
+  | awk -v d=${TMPDIR:-/tmp}/card-<n>/publish '/^== .* ==$/ { f = d "/" substr($0, 4, length($0) - 6); next } f { print > f }'
+```
+
+Check that `title.txt` and `body.md` are both there before you publish.

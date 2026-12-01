@@ -4,7 +4,7 @@ The trace of a request to the product is a card type of the instance's own board
 
 ## What it adds
 
-Two states, appended to the board, and a type. Replace `<first>` with the board's first state and `<failure>` with its failure end state (read them in `debussy board show --id <b> --workflow`). The type includes the first state: `card request` creates the card at the board's home type, and `card type` accepts only a type whose path holds the card's current state.
+Two states, appended to the board, and a type. Replace `<first>` with the board's first state and `<failure>` with its failure end state (read them in `debussy board show --id <b> --workflow`). The board's states are ordered and a type lists its states in that order: insert the two new states **just before the failure end state**, and the type's `states` follow that order (`<first>`, `to-publish`, `filed`, `<failure>`), or `board check` refuses. The type includes the first state: `card request` creates the card at the board's home type, and `card type` accepts only a type whose path holds the card's current state.
 
 ```toml
 [[states]]
@@ -26,7 +26,7 @@ when = [{ decision = "publish" }, { artifact = "issue" }]
 id = "upstream"
 label = "Remontée au produit"
 states = ["<first>", "to-publish", "filed", "<failure>"]
-handler = { agents = "instance-steward", brief = """
+handler = { agents = "<steward-agent>", brief = """
 Load the skill remonter-a-debussy. Channel: jcbianic/debussy.
 """ }
 
@@ -49,6 +49,8 @@ options = [
   { id = "drop", label = "Abandonner", note = true },
 ]
 ```
+
+`<steward-agent>` is the id of the agent pulled from the template `agents/instance-steward.toml` (`debussy instance agents pull --template instance-steward`, then `debussy agent list`): an instance's agent ids are emitted when it pulls, so the id differs per instance. That agent carries this skill.
 
 The channel is the last line of the brief: it is the only place that names the repository. Use a test repository to try the skill; `jcbianic/debussy` is the real channel.
 
