@@ -66,7 +66,7 @@ A style carries no CSS: some traits of the original CSS have no key (the 2 px st
 ## Skills and boards
 
 - `skills/manage-card/`: a skill (`SKILL.md` and `references/`) on the mechanics of the `debussy card` CLI.
-- `skills/manage-board/`: a skill on configuring a board (states, team, appearance, card types, steward) with `debussy board`: read, validate (`board check`), then edit;
+- `skills/manage-board/`: a skill on configuring a board (states, team, appearance, card types, steward) with `debussy board`: read, validate (`board check`), then edit; also how to adapt an existing workflow.
 - `skills/manage-agent/`: a skill on agents with `debussy agent` (`list`, `show`, `create`, `merge`) and the format of `agents/<word>.toml`.
 - `skills/fix-instance/`: a skill for putting an instance back in order (unreadable agents, invalid board, missing skills, change not picked up): read, diagnose, repair with the narrowest gesture, verify; the ledger is out of scope.
 - `agents/instance-steward.toml`: the instance's steward (Satie persona, faceless): it carries `fix-instance` and repairs with narrow, verified gestures; it has neither the ledger nor irreversible acts.
