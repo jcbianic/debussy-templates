@@ -23,6 +23,12 @@ from = ["framing"]
 when = [{ artifact = "framing" }, { decision = "taille" }]  # the framing does not apply to `tri`, the size applies only to it
 
 [[states]]
+id = "ongoing"
+label = "En cours"
+from = ["framing"]
+when = { children = { decision = "framing" } }  # L has no Go of its own: `{ decision = "framing" }` holds by itself there
+
+[[states]]
 id = "build"
 label = "Construction"
 from = ["framing", "go", "validation"]
@@ -31,7 +37,7 @@ when = { decision = "framing" }  # S and L do not declare this decision: it hold
 [[states]]
 id = "validation"
 label = "À valider"
-from = ["build"]
+from = ["build", "ongoing"]
 when = [{ artifact = "demo" }, { children = "ended" }]  # the demo does not apply to L; sub-cards, only to a parent
 
 [[states]]
@@ -50,7 +56,7 @@ fold = true
 [[states]]
 id = "closed"
 label = "Fermée"
-from = ["framing", "go", "build", "validation", "landing"]
+from = ["framing", "go", "ongoing", "build", "validation", "landing"]
 end = "failure"
 fold = true
 
@@ -70,7 +76,7 @@ states = ["framing", "go"]
 [[columns]]
 id = "build"
 label = "Construction"
-states = ["build"]
+states = ["ongoing", "build"]
 
 [[columns]]
 id = "ship"
@@ -173,11 +179,11 @@ options = [
 [[types]]
 id = "l"
 label = "L"
-states = ["framing", "validation", "delivered", "closed"]
-from = { validation = ["framing"], delivered = ["validation"] }
+states = ["framing", "ongoing", "validation", "delivered", "closed"]
+from = { ongoing = ["framing"], validation = ["ongoing"], delivered = ["validation"] }
 handler = { agents = "card-handler", brief = """
 You run this L card: you split it into 2 to 5 sub-cards of size S or M (`debussy card split`), then you wait until they have
-all finished. Then you move the parent to `validation` and deliver or close it according to their outcomes.
+all finished (the parent moves to `ongoing` as soon as they are framed). Then you move the parent to `validation` and deliver or close it according to their outcomes.
 """ }
 
 # Size to be decided: the card proposes a size (`triage`) and the Director decides it; its handler then changes the type.

@@ -45,6 +45,13 @@ label = "En attente du Go"
 from = ["framing"]
 when = { artifact = "framing" }
 
+# The L type passes through it only once its sub-cards are framed: the gate reads their « framing » decision (ADR 0069, D7 bis).
+[[states]]
+id = "ongoing"
+label = "En cours"
+from = ["go"]
+when = [{ decision = "framing" }, { children = { decision = "framing" } }]
+
 [[states]]
 id = "build"
 label = "Construction"
@@ -81,7 +88,7 @@ sort = { by = "entered" }
 [[states]]
 id = "closed"
 label = "Fermée"
-from = ["framing", "go", "build", "validation", "landing"]
+from = ["framing", "go", "ongoing", "build", "validation", "landing"]
 end = "failure"
 fold = true
 
@@ -97,7 +104,7 @@ states = ["framing", "go"]
 [[columns]]
 id = "build"
 label = "Construction"
-states = ["build"]
+states = ["ongoing", "build"]
 
 [[columns]]
 id = "ship"
@@ -392,8 +399,8 @@ by = "session"
 
 [[types]]
 id = "large"
-states = ["framing", "go", "delivered", "closed"]
-from = { delivered = ["go"] }
+states = ["framing", "go", "ongoing", "delivered", "closed"]
+from = { delivered = ["ongoing"] }
 orchestrator = { agents = "e3vfdd", brief = """
 You are the orchestrator of a size L card, a parent card: a subject too big for a single PR (more than 800 lines, or several themes). You build nothing yourself and the card goes through
 neither build nor landing: you split it into 2 to 5 sub-cards, each a whole card (its framing, its demo, its validation, its PR, its delivery), then you follow the whole
@@ -408,7 +415,7 @@ until all are finished. The mechanics (delegations, wake-ups, deposits) are in t
    is S, `work` if it is M; a sub-card is not split further). Sub-cards are born with their orchestrator: give each a complete brief (its scope, its place in the whole,
    the slice it depends on and the base branch), without relying on the unvalidated framing: the Director validates it at your Go, but work that does not depend on it may begin. A stack: slice N+1 starts from slice N's branch.
    Move the card to `go`: the Director takes the « Verdict de cadrage » of the whole.
-3. According to their decision: « Go »: you have nothing to build, you follow the sub-cards (`debussy card show`, `debussy card list --board debussy`); the core wakes you once when the last one is at an end state.
+3. According to their decision: « Go »: you have nothing to build, you follow the sub-cards (`debussy card show`, `debussy card list --board debussy`); the core wakes you when the « En cours » gate opens, then the « Livrée » one; you move the card there.
    « Réviser le cadrage »: read their note, rewrite, redeposit; pass it on to the affected sub-cards (`debussy card tell`). « Abandonner »: move the card to `closed` and tell the sub-cards to stop.
 4. Follow-up. You do not do the sub-cards' orchestrators' work: you do not replace them, you validate and merge nothing. A question between sub-cards (an interface that changes, a slice that overflows):
    settle it in the framing of the whole and tell both (`debussy card tell`). If a sub-card is closed as a failure, write the question to the Director: redo, replace, or abandon the whole.
