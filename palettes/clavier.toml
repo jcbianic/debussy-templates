@@ -1,5 +1,5 @@
-# Clavier : touches crème, modificateurs charbon, une touche orange ; reprise de la palette du même nom du paquet.
-# Données seulement (ADR 0093, D6) : aucun style ni CSS, les jetons composés sont ceux de la console.
+# Clavier: cream keys, charcoal modifiers, one orange key; carried over from the package palette of the same name.
+# Data only (ADR 0093, D6): no style, no CSS; composite tokens are the console's.
 
 name = "Clavier"
 
@@ -10,13 +10,13 @@ surface = "#faf8f3"
 sunk = "#d9d4c8"
 raised = "#ffffff"
 docked = "#ffffff"
-# Encres et lignes
+# Inks and lines
 ink = "#1d1c1a"
 ink2 = "#4a4741"
 ink3 = "#5e5a53"
 line = "#d4cdbf"
 line2 = "#b5ac9b"
-# Accent et états
+# Accent and states
 accent = "#c2410c"
 on-accent = "#ffffff"
 human = "#9d2a63"
@@ -35,7 +35,7 @@ rail-ok = "#7fd99a"
 rail-warn = "#ffb347"
 rail-bad = "#ff8a80"
 rail-info = "#8fb8ff"
-# Humain, logo, échec plein, voiles et ombres
+# Human, logo, solid failure, veils and shadows
 human-on = "#ffffff"
 logo-tile = "#faf8f3"
 bad-solid = "#c0282d"
@@ -44,7 +44,7 @@ scrim = "rgb(29 28 26 / .45)"
 shadow = "rgb(0 0 0 / .3)"
 logo-ring = "rgb(255 255 255 / .12)"
 drawer-shadow = "rgb(0 0 0 / .45)"
-# Rôles
+# Roles
 role-director = "#4a4741"
 role-none = "#6b665d"
 role-1 = "#c2410c"
@@ -54,7 +54,7 @@ role-4 = "#6d3fc0"
 role-5 = "#9d2a63"
 role-6 = "#0f6e75"
 role-7 = "#8a6400"
-# Teintes
+# Hues
 tint-red = "#c0282d"
 tint-orange = "#c2410c"
 tint-yellow = "#8a6400"
@@ -64,7 +64,7 @@ tint-blue = "#2059a8"
 tint-violet = "#6d3fc0"
 tint-pink = "#9d2a63"
 tint-on = "#ffffff"
-# Familles
+# Families
 family = "#6d3fc0"
 family-2 = "#0f6e75"
 
@@ -75,13 +75,13 @@ surface = "#2a2a2e"
 sunk = "#141416"
 raised = "#333338"
 docked = "#333338"
-# Encres et lignes
+# Inks and lines
 ink = "#f2efe8"
 ink2 = "#bfbab0"
 ink3 = "#a19c92"
 line = "#3b3b41"
 line2 = "#4b4b52"
-# Accent et états
+# Accent and states
 accent = "#ff7b36"
 on-accent = "#1f0e04"
 human = "#ff8fc0"
@@ -100,7 +100,7 @@ rail-ok = "#6fd58c"
 rail-warn = "#ffb347"
 rail-bad = "#ff7f7a"
 rail-info = "#84adff"
-# Humain, logo, échec plein, voiles et ombres
+# Human, logo, solid failure, veils and shadows
 human-on = "#1f0a14"
 logo-tile = "#f2efe8"
 bad-solid = "#ff7f7a"
@@ -109,7 +109,7 @@ scrim = "rgb(0 0 0 / .6)"
 shadow = "rgb(0 0 0 / .4)"
 logo-ring = "rgb(255 255 255 / .1)"
 drawer-shadow = "rgb(0 0 0 / .55)"
-# Rôles
+# Roles
 role-director = "#bfbab0"
 role-none = "#a19c92"
 role-1 = "#ff7b36"
@@ -119,7 +119,7 @@ role-4 = "#cf9bff"
 role-5 = "#ff8fc0"
 role-6 = "#4fd1c5"
 role-7 = "#f2c94c"
-# Teintes
+# Hues
 tint-red = "#ff7f7a"
 tint-orange = "#ff7b36"
 tint-yellow = "#f2c94c"
@@ -129,6 +129,6 @@ tint-blue = "#84adff"
 tint-violet = "#b69cff"
 tint-pink = "#ff8fc0"
 tint-on = "#1b1b1d"
-# Familles
+# Families
 family = "#b69cff"
 family-2 = "#4fd1c5"

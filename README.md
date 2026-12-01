@@ -1,78 +1,78 @@
 # debussy-templates
 
-Modèles d'agents, avatars, palettes et styles à tirer dans une instance [Debussy](https://github.com/jcbianic/debussy). Le dépôt ne contient que des fichiers de données : rien à installer, rien à compiler.
+Agent templates, avatars, palettes and styles to pull into a [Debussy](https://github.com/jcbianic/debussy) instance. The repository holds only data files: nothing to install, nothing to build.
 
-## Brancher le dépôt et tirer
+## Plug in the repository and pull
 
-Depuis une instance Debussy :
+From a Debussy instance:
 
 ```sh
-# 1. brancher le dépôt comme source
+# 1. plug the repository in as a source
 debussy library source add jcbianic/debussy-templates
 
-# 2. tirer un agent
+# 2. pull an agent
 debussy instance agents pull --source jcbianic/debussy-templates
 
-# 3. tirer les avatars proposés
+# 3. pull the offered avatars
 debussy instance avatars pull
 ```
 
-La page **Bibliothèque** de la console fait la même chose, sans ligne de commande.
+The console's **Bibliothèque** page does the same, without a command line.
 
-Seule la branche par défaut compte : il n'y a pas de branche par version de Debussy.
+Only the default branch counts: there is no branch per Debussy version.
 
 ## Format
 
-- Un fichier par modèle, sans index ni métadonnées à côté.
-- Agents : `agents/<mot>.toml`.
-- Avatars : `avatars/<mot>.png`, image matricielle de 2 Mio au plus. Jamais de SVG.
-- Palettes : `palettes/<mot>.toml`, un `name` et deux tables `[light]` et `[dark]` qui donnent chaque jeton couleur de la console (hexadécimal, `rgb()` ou `hsl()` seulement ; `docked` opaque). Ni style, ni CSS : les jetons composés sont ceux de la console (ADR 0093, D6). Une erreur se lit `BAD_PALETTE`, avec la clé et le mode.
-- Styles : `styles/<mot>.toml`, un `name`, une `base` (l'un des styles de la console) et des clés à valeurs typées et bornées (polices, rayons, titres, densité, élévation, verre, texture). Aucun CSS : une clé inconnue ou une valeur hors bornes se lit `BAD_STYLE`, avec la clé (ADR 0093, D10).
-- Aucune ligne `template` dans un agent.
-- Pas de `README` ni de `CREDITS` dans `avatars/` : il s'afficherait comme un avatar. Les crédits sont à la racine, dans `CREDITS.md`.
+- One file per template, with no index or side metadata.
+- Agents: `agents/<word>.toml`.
+- Avatars: `avatars/<word>.png`, a raster image of 2 MiB at most. Never SVG.
+- Palettes: `palettes/<word>.toml`, a `name` and two tables `[light]` and `[dark]` giving each of the console's color tokens (hexadecimal, `rgb()` or `hsl()` only; `docked` opaque). No style, no CSS: composite tokens are the console's (ADR 0093, D6). An error reads `BAD_PALETTE`, with the key and the mode.
+- Styles: `styles/<word>.toml`, a `name`, a `base` (one of the console's styles) and keys with typed, bounded values (fonts, radii, headings, density, elevation, glass, texture). No CSS: an unknown key or an out-of-bounds value reads `BAD_STYLE`, with the key (ADR 0093, D10).
+- No `template` line in an agent.
+- No `README` or `CREDITS` in `avatars/`: it would show up as an avatar. Credits are at the root, in `CREDITS.md`.
 
-## Compatibilité
+## Compatibility
 
-La référence est le dernier tag publié de Debussy, aujourd'hui `v0.2.0-nightly.12`. Les styles ne se tirent qu'avec la première nightly qui contient la carte 166 (#977) : aucun tag ne la contient encore, `nightly.12` non plus. Un modèle ne cite une commande `debussy …` qu'une fois celle-ci publiée dans cette référence.
+The reference is Debussy's latest published tag, today `v0.2.0-nightly.12`. Styles can only be pulled with the first nightly that contains card 166 (#977): no tag contains it yet, `nightly.12` neither. A template cites a `debussy …` command only once it is published in this reference.
 
 ## Avatars
 
-- `avatars/musiciens/` : portraits de compositeurs et compositrices.
-- `avatars/romanciers/` : douze romancières et romanciers européens du XIXᵉ siècle (six et six), portraits du domaine public tirés de Wikimedia Commons, recadrés en carré : George Sand, Charlotte Brontë, George Eliot, Jane Austen, Elizabeth Gaskell, Marie d'Agoult, Balzac, Victor Hugo, Flaubert, Dickens, Tolstoï, Dostoïevski.
-- `avatars/glyphes/` : seize glyphes impersonnels en pixel 8 bits (256 × 256, sans visage), chacun évoquant une fonction : architecte, développeur, relecteur, testeur, designer, produit, orchestrateur, intendant, documentaliste, sécurité, données, opérations, rédacteur, analyste, support, livraison. Créés pour le dépôt, sans provenance externe.
-- `avatars/artistes/` : douze artistes plastiques du XIXᵉ siècle (peintres, sculpteur, graveurs ; cinq femmes et sept hommes), autoportraits, portraits d'époque ou photographies anciennes du domaine public tirés de Wikimedia Commons, recadrés en carré : Berthe Morisot, Rosa Bonheur, Mary Cassatt, Paula Modersohn-Becker, Marie Bashkirtseff, Courbet, Van Gogh, Delacroix, Daumier, Gustave Doré, Rodin, Monet.
+- `avatars/musiciens/`: portraits of composers.
+- `avatars/romanciers/`: twelve 19th-century European novelists (six women and six men), public-domain portraits taken from Wikimedia Commons, cropped square: George Sand, Charlotte Brontë, George Eliot, Jane Austen, Elizabeth Gaskell, Marie d'Agoult, Balzac, Victor Hugo, Flaubert, Dickens, Tolstoï, Dostoïevski.
+- `avatars/glyphes/`: sixteen impersonal 8-bit pixel glyphs (256 × 256, faceless), each evoking a function: architect, developer, reviewer, tester, designer, product, orchestrator, steward, librarian, security, data, operations, writer, analyst, support, delivery. Created for the repository, with no external provenance.
+- `avatars/artistes/`: twelve 19th-century visual artists (painters, sculptor, engravers; five women and seven men), self-portraits, period portraits or early photographs in the public domain taken from Wikimedia Commons, cropped square: Berthe Morisot, Rosa Bonheur, Mary Cassatt, Paula Modersohn-Becker, Marie Bashkirtseff, Courbet, Van Gogh, Delacroix, Daumier, Gustave Doré, Rodin, Monet.
 
 ## Palettes
 
-- `palettes/lanterne-8-bits.toml` : la nuit de la lanterne, indigo et or ; papier crème en clair.
-- `palettes/la-mer.toml` : estampe bleu de Prusse, vermillon et écume, nettement distincte de la palette Estampe livrée avec Debussy.
-- `palettes/clavier.toml`, `contraste.toml`, `estampe.toml`, `partition.toml`, `strip.toml` : les palettes que le cœur livrait avant d'être réduit à son seul skin, Orbite. Mêmes couleurs, en clair et en sombre.
+- `palettes/lanterne-8-bits.toml`: the lantern night, indigo and gold; cream paper in light mode.
+- `palettes/la-mer.toml`: Prussian-blue print, vermilion and sea foam, clearly distinct from the Estampe palette shipped with Debussy.
+- `palettes/clavier.toml`, `contraste.toml`, `estampe.toml`, `partition.toml`, `strip.toml`: the palettes the core shipped before being reduced to its single skin, Orbite. Same colors, in light and dark.
 
-Dans chacune, « humain » est éloigné de « échec », et le texte et les états gardent un contraste d'au moins 4,5:1 sur le fond et la surface, en clair comme en sombre. Les palettes se tirent depuis la Bibliothèque d'une instance en `nightly.12` ou plus récente, puis se choisissent dans Apparence.
+In each one, "human" is kept far from "failure", and text and states keep a contrast of at least 4.5:1 on the ground and the surface, in light and dark alike. Palettes are pulled from the Bibliothèque of an instance on `nightly.12` or newer, then chosen in Apparence.
 
 ## Styles
 
-Tous les styles se posent sur la base `orbite`, le seul style que le cœur livre.
+All styles sit on the `orbite` base, the only style the core ships.
 
-- `styles/lanterne-8-bits.toml` : le style pixel de Lanterne : trait d'un pixel, panneaux carrés, titres en capitales monospace, ombre dure de 4 px, trame de 8 px. Il va avec la palette du même nom, sans en dépendre.
-- `styles/clavier.toml` : des objets que l'on tient : touches à lèvre, coins arrondis (Rubik).
-- `styles/contraste.toml` : néo-brutaliste : ombres dures, grands titres en capitales (Archivo).
-- `styles/estampe.toml` : l'affiche sérigraphiée : angles droits, ombre dure, papier grainé, titres en capitales condensées (Big Shoulders).
-- `styles/partition.toml` : éditorial et calme : titres en empattement (Newsreader), aéré, à plat.
-- `styles/strip.toml` : dense, presque carré, à plat.
+- `styles/lanterne-8-bits.toml`: Lanterne's pixel style: one-pixel stroke, square panels, monospace capital headings, 4 px hard shadow, 8 px dither pattern. It goes with the palette of the same name, without depending on it.
+- `styles/clavier.toml`: objects you hold: lipped keys, rounded corners (Rubik).
+- `styles/contraste.toml`: neo-brutalist: hard shadows, large capital headings (Archivo).
+- `styles/estampe.toml`: the screen-printed poster: right angles, hard shadow, grainy paper, condensed capital headings (Big Shoulders).
+- `styles/partition.toml`: editorial and calm: serif headings (Newsreader), airy, flat.
+- `styles/strip.toml`: dense, almost square, flat.
 
-Un style ne dit pas de CSS : certains traits du CSS d'origine n'ont pas de clé (épaisseur du trait de 2 px de `contraste`, trame de points de `contraste`, lèvre de 4 px des touches de `clavier`, graisse et espacement des étiquettes). Ils reviennent à la base `orbite` ou à l'approximation la plus proche.
+A style carries no CSS: some traits of the original CSS have no key (the 2 px stroke width of `contraste`, the dot pattern of `contraste`, the 4 px lip of `clavier`'s keys, label weight and spacing). They fall back to the `orbite` base or to the closest approximation.
 
-## Skills et boards
+## Skills and boards
 
-- `skills/manage-card/` : un skill (`SKILL.md` et `references/`) sur la mécanique de la CLI `debussy card`.
-- `skills/manage-board/` : un skill sur la configuration d'un board (états, équipe, apparence, types de carte, steward) avec `debussy board` : lire, valider (`board check`), puis éditer.
-- `skills/manage-agent/` : un skill sur les agents avec `debussy agent` (`list`, `show`, `create`, `merge`) et le format de `agents/<mot>.toml`.
-- `skills/fix-instance/` : un skill pour remettre une instance d'aplomb (agents illisibles, board invalide, skills manquants, changement non repris) : lire, diagnostiquer, réparer par le geste le plus étroit, vérifier ; le ledger est hors périmètre.
-- `agents/instance-steward.toml` : l'intendant de l'instance (persona Satie, sans visage) : il porte `fix-instance` et répare par gestes étroits et vérifiés ; il n'a ni le ledger, ni les actes irréversibles.
-- `boards/` : deux boards d'exemple, `tailles.toml` et `debussy-product.toml`. Ce dernier garde la forme ancienne du format : `debussy board check --file` l'accepte mais signale des champs à migrer.
+- `skills/manage-card/`: a skill (`SKILL.md` and `references/`) on the mechanics of the `debussy card` CLI.
+- `skills/manage-board/`: a skill on configuring a board (states, team, appearance, card types, steward) with `debussy board`: read, validate (`board check`), then edit; also how to adapt an existing workflow.
+- `skills/manage-agent/`: a skill on agents with `debussy agent` (`list`, `show`, `create`, `merge`) and the format of `agents/<word>.toml`.
+- `skills/fix-instance/`: a skill for putting an instance back in order (unreadable agents, invalid board, missing skills, change not picked up): read, diagnose, repair with the narrowest gesture, verify; the ledger is out of scope.
+- `agents/instance-steward.toml`: the instance's steward (Satie persona, faceless): it carries `fix-instance` and repairs with narrow, verified gestures; it has neither the ledger nor irreversible acts.
+- `boards/`: two example boards, `tailles.toml` and `debussy-product.toml`. The latter keeps the old form of the format: `debussy board check --file` accepts it but reports fields to migrate.
 
-Les autres skills que citent les agents s'affichent « manquants » au tirage tant que leur source n'est pas branchée. Elles sont publiques :
+The other skills the agents cite show as "missing" when pulling until their source is plugged in. They are public:
 
 ```sh
 debussy library source add mattpocock/skills
@@ -81,8 +81,8 @@ debussy library source add pbakaus/impeccable
 
 ## Contributions
 
-Fermées. La branche `main` est réservée à son propriétaire (`.github/CODEOWNERS`) : un agent porte une autorité d'exécution (`allowed_tools`), donc une modification venue de l'extérieur atteindrait toutes les instances qui le tirent.
+Closed. The `main` branch is reserved to its owner (`.github/CODEOWNERS`): an agent carries execution authority (`allowed_tools`), so a change from outside would reach every instance that pulls it.
 
-## Licence et crédits
+## License and credits
 
-Les fichiers TOML et ce README sont sous licence MIT (voir `LICENSE`). Les images suivent leur propre licence ; `CREDITS.md` donne la provenance de chacune (œuvre, auteur, source, statut). Les portraits de Vivaldi et ceux de `avatars/romanciers/` et de `avatars/artistes/` ont une provenance vérifiée, et les glyphes de `avatars/glyphes/` n'en ont pas besoin (créés pour le dépôt) ; celle des autres avatars est signalée comme non vérifiée dans `CREDITS.md`.
+The TOML files and this README are under the MIT license (see `LICENSE`). Images follow their own license; `CREDITS.md` gives the provenance of each (work, author, source, status). The Vivaldi portrait and those in `avatars/romanciers/` and `avatars/artistes/` have a verified provenance, and the glyphs in `avatars/glyphes/` need none (created for the repository); that of the other avatars is flagged as unverified in `CREDITS.md`.

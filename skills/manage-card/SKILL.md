@@ -1,79 +1,79 @@
 ---
 name: manage-card
-description: La mécanique de la CLI `debussy card` pour mener une carte : se réveiller et attendre, déposer un artefact, écrire au journal, déléguer, renommer un titre provisoire. À charger quand tu es le handler ou l'orchestrateur d'une carte.
+description: The mechanics of the `debussy card` CLI for running a card: wake up and wait, deposit an artifact, write to the journal, delegate, rename a provisional title. Load it when you are a card's handler or orchestrator.
 ---
 
-# Mener une carte : la mécanique de la CLI
+# Running a card: the CLI mechanics
 
-Ce skill dit comment on se sert de la CLI. Il ne dit ni les transitions (`debussy card show --id <n>` s'ouvre sur les gates de la carte : une ligne par état devant elle), ni la procédure de ton board, ni git. Dans une commande, `<n>` est le numéro de la carte.
+This skill says how to use the CLI. It covers neither the transitions (`debussy card show --id <n>` opens on the card's gates: one line per state ahead of it), nor your board's procedure, nor git. In a command, `<n>` is the card number.
 
-## Au réveil
+## On wake-up
 
-1. Lis la carte : `debussy card show --id <n>`.
-2. Si son titre est provisoire (une phrase tronquée, finie par « … »), renomme-la tout de suite en une ligne de 120 caractères au plus, qui dit le sujet :
+1. Read the card: `debussy card show --id <n>`.
+2. If its title is provisional (a truncated sentence ending in "…"), rename it right away to a single line of at most 120 characters that states the subject:
    `debussy card rename --id <n> --title "…"`
-   Le journal garde l'ancien titre ; le numéro, la branche et le handler ne changent pas.
-3. Dis où tu en es, en quelques mots : `debussy card progress --id <n> "…"`.
+   The journal keeps the old title; the number, the branch and the handler do not change.
+3. Say where you stand, in a few words: `debussy card progress --id <n> "…"`.
 
-## Attendre
+## Waiting
 
-Pour attendre (une délégation, le Directeur, une réponse), **termine ton run**. Tu es réveillé par un message : fin d'un run délégué, réponse, message du Directeur. Ne surveille pas, ne boucle pas, ne dors pas.
+To wait (for a delegation, the Director, an answer), **end your run**. A message wakes you: a delegated run ending, an answer, a message from the Director. Do not poll, loop or sleep.
 
-Seule une ligne de journal de genre `question` fait « attendre le Directeur » : un `progress` qui dit « j'attends » ne le prévient pas. Pose une question seulement quand tu es bloqué sans voie sûre, puis termine ton run.
+Only a journal line of kind `question` makes the card "wait for the Director": a `progress` saying "I'm waiting" does not notify them. Ask a question only when you are blocked with no safe way forward, then end your run.
 
-Ne termine jamais ton run tant qu'un job à toi tourne.
+Never end your run while a job of yours is still running.
 
-## Négocier une gate
+## Negotiating a gate
 
-Une **gate** est l'entrée d'un état : ses conditions, que tiennent le handler, les sous-cartes ou le Directeur. `debussy card show --id <n>` s'ouvre sur une ligne par gate :
+A **gate** is the entry to a state: its conditions, held by the handler, the sub-cards or the Director. `debussy card show --id <n>` opens on one line per gate:
 
-`gate <état> « <libellé> »: open` ou `gate <état> « <libellé> »: held by <qui>: <ce qui manque>`
+`gate <state> « <label> »: open` or `gate <state> « <label> »: held by <who>: <what is missing>`
 
-où `<qui>` est `the handler`, `its sub-cards` ou `the Director` (plusieurs mains : une par `; `). Sous une gate tenue par le handler, les lignes indentées sont les descriptions des artefacts à déposer. Le board seul dit ce qu'il faut pour entrer dans un état : ni ton brief ni toi ne le récrivez, lis la ligne.
+where `<who>` is `the handler`, `its sub-cards` or `the Director` (several holders: one per `; `). Under a gate held by the handler, the indented lines are the descriptions of the artifacts to deposit. Only the board says what it takes to enter a state: neither your brief nor you rewrite it, read the line.
 
-- **`held by the handler`** : la gate est à toi. Dépose ce que la ligne nomme (la description du type d'artefact dit ce qu'il doit tenir), ou redépose ce que les réponses du Directeur ont périmé. Relis `card show` ; une fois la gate `open`, passe la carte : `debussy card state --id <n> --to <état>`.
-- **`held by the Director`** : un verdict ou des réponses sont attendus. Termine ton run. Le message de sa décision te dit quelle gate elle ouvre, ou qu'elle n'en ouvre aucune. Si le verdict est déjà pris et n'est pas vert, sa note et ton brief disent la suite.
-- **`held by its sub-cards`** : termine ton run ; le core te réveille quand la dernière finit.
-- **Déplacement refusé** (sortie 3) : ne le retente pas tel quel. Le refus dit ce qui manque : lis-le, puis agis sur la gate. Un état absent des lignes `gate` n'est pas devant la carte : son `from` ne le permet pas d'ici.
+- **`held by the handler`**: the gate is yours. Deposit what the line names (the artifact type's description says what it must hold), or redeposit what the Director's answers made stale. Re-read `card show`; once the gate is `open`, move the card: `debussy card state --id <n> --to <state>`.
+- **`held by the Director`**: a verdict or answers are awaited. End your run. The message announcing their decision tells you which gate it opens, or that it opens none. If the verdict is already in and is not green, their note and your brief say what comes next.
+- **`held by its sub-cards`**: end your run; the core wakes you when the last one finishes.
+- **Move refused** (exit 3): do not retry it as is. The refusal says what is missing: read it, then act on the gate. A state absent from the `gate` lines is not ahead of the card: its `from` does not allow it from here.
 
-## Déposer un artefact
+## Depositing an artifact
 
-1. Écris chaque fichier dans un dossier de travail hors de tout dépôt : `${TMPDIR:-/tmp}/card-<n>/`. Jamais à la racine de l'instance ni dans un clone : Debussy garde sa propre copie. Nom parlant, sans point initial, qui dit la carte et la pièce : `cadrage-<n>.md`, `questions-<n>.toml`.
-2. Dépose avec la commande exacte :
-   `debussy card artifact --id <n> --type <type> --file <chemin>`
-   Les types sont ceux que déclare le board : `debussy card show --id <n>` les montre. Pour un lien : `--url <https://…> --title "…"` au lieu de `--file`.
-3. Un appel dépose **une version**. Plusieurs pièces d'une même version (un manifeste et ses images) se déposent en un seul appel : `--file` répété.
-4. Vérifie la ligne `deposited …` que la commande rend. Sans elle, rien n'est déposé.
-5. Relire un dépôt : `debussy card artifact --id <n> --type <type> --show`.
+1. Write each file in a working folder outside any repository: `${TMPDIR:-/tmp}/card-<n>/`. Never at the instance root or in a clone: Debussy keeps its own copy. Use a meaningful name, with no leading dot, that says the card and the piece: `cadrage-<n>.md`, `questions-<n>.toml`.
+2. Deposit with the exact command:
+   `debussy card artifact --id <n> --type <type> --file <path>`
+   The types are the ones the board declares: `debussy card show --id <n>` shows them. For a link: `--url <https://…> --title "…"` instead of `--file`.
+3. One call deposits **one version**. Several pieces of the same version (a manifest and its images) go in a single call: repeat `--file`.
+4. Check the `deposited …` line the command returns. Without it, nothing is deposited.
+5. To read a deposit back: `debussy card artifact --id <n> --type <type> --show`.
 
 ### Questionnaire
 
-`--type questions` : voir `references/questionnaire.md` pour le format et la règle de lisibilité.
+`--type questions`: see `references/questionnaire.md` for the format and the readability rule.
 
-Un questionnaire déposé avec son cadrage prend `--interactive` : le verdict n'est alors pas demandé tant que les questions n'ont pas reçu réponse et que les pièces n'ont pas été redéposées.
+A questionnaire deposited with its framing takes `--interactive`: the verdict is then not requested until the questions are answered and the pieces redeposited.
 
-Les réponses du Directeur périment ce que tu as déposé avant elles. Après la dernière, intègre-les, puis **redépose** les pièces concernées (le cadrage au moins) : c'est ce redépôt qui fait demander le verdict.
+The Director's answers make stale what you deposited before them. After the last one, integrate them, then **redeposit** the affected pieces (the framing at least): that redeposit is what makes the verdict get requested.
 
-### Démo
+### Demo
 
-`--type demo` : manifeste et images en un seul appel ; voir `references/demo.md`.
+`--type demo`: manifest and images in a single call; see `references/demo.md`.
 
 ## Journal
 
-`debussy card write --id <n> --kind <genre> "…"` (ou `--file <chemin>` pour un texte long).
+`debussy card write --id <n> --kind <kind> "…"` (or `--file <path>` for a long text).
 
-- Les genres sont ceux que le type de la carte déclare : `debussy card show --id <n>` les liste, avec qui peut les écrire.
-- `question` : au Directeur ; elle seule le fait attendre.
-- `response` : ta réponse brève à un `message` libre du Directeur. Un message n'est ni une décision ni un verdict et ne fait avancer aucun état ; s'il te demande de décider à sa place, pose plutôt une `question`.
-- `progress` : où tu en es (`debussy card progress --id <n> "…"` fait de même, sur une ligne).
-- Une `answer` du Directeur nomme la ligne qu'elle répond (`--to`) ; tu n'en écris pas.
+- The kinds are the ones the card's type declares: `debussy card show --id <n>` lists them, with who may write each.
+- `question`: to the Director; it alone makes the card wait for them.
+- `response`: your brief reply to a free `message` from the Director. A message is neither a decision nor a verdict and advances no state; if it asks you to decide in their place, ask a `question` instead.
+- `progress`: where you stand (`debussy card progress --id <n> "…"` does the same, on one line).
+- A Director's `answer` names the line it answers (`--to`); you do not write one.
 
-## Déléguer
+## Delegating
 
-`debussy agent delegate --to <agent> --brief "sur quoi porte la délégation" "ce qu'on lui demande"`
+`debussy agent delegate --to <agent> --brief "what the delegation is about" "what is asked of it"`
 
-- Le brief dit le sujet, le texte dit la demande.
-- Pour reparler à la même délégation, réutilise le même `--name`. Sans `--name`, une nouvelle délégation naît.
-- `--cwd <chemin absolu>` : le dossier où elle travaille (par défaut, le tien).
-- Ne surveille pas : termine ton run, tu es réveillé quand elle finit, avec son résultat.
-- Un délégué ne voit ni ce skill ni tes consignes. Si tu lui confies un dépôt d'artefact ou un questionnaire, donne-lui les règles qui le concernent (dossier hors dépôt, format de `references/questionnaire.md`, `description` du type d'artefact du board).
+- The brief states the subject, the text states the request.
+- To speak again to the same delegation, reuse the same `--name`. Without `--name`, a new delegation is born.
+- `--cwd <absolute path>`: the folder it works in (yours by default).
+- Do not poll: end your run, you are woken when it finishes, with its result.
+- A delegate sees neither this skill nor your instructions. If you entrust it with an artifact deposit or a questionnaire, give it the rules that concern it (folder outside any repository, format of `references/questionnaire.md`, the board's artifact type `description`).

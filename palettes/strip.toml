@@ -1,5 +1,5 @@
-# Strip : salle de contrôle éclairée le jour, sombre la nuit ; sarcelle sur gris-vert ; reprise de la palette du même nom du paquet.
-# Données seulement (ADR 0093, D6) : aucun style ni CSS, les jetons composés sont ceux de la console.
+# Strip: a control room lit by day, dark by night; teal on grey-green; carried over from the package palette of the same name.
+# Data only (ADR 0093, D6): no style, no CSS; composite tokens are the console's.
 
 name = "Strip"
 
@@ -10,13 +10,13 @@ surface = "#f4f6f5"
 sunk = "#cfd6d3"
 raised = "#ffffff"
 docked = "#ffffff"
-# Encres et lignes
+# Inks and lines
 ink = "#14211f"
 ink2 = "#44524f"
 ink3 = "#566360"
 line = "#b9c2bf"
 line2 = "#94a09c"
-# Accent et états
+# Accent and states
 accent = "#0d6574"
 on-accent = "#ffffff"
 human = "#925500"
@@ -35,7 +35,7 @@ rail-ok = "#6cc58b"
 rail-warn = "#e0a63c"
 rail-bad = "#ef7d73"
 rail-info = "#78a6ee"
-# Humain, logo, échec plein, voiles et ombres
+# Human, logo, solid failure, veils and shadows
 human-on = "#ffffff"
 logo-tile = "#f4f6f8"
 bad-solid = "#a8322b"
@@ -44,7 +44,7 @@ scrim = "rgb(0 0 0 / .45)"
 shadow = "rgb(0 0 0 / .35)"
 logo-ring = "rgb(255 255 255 / .1)"
 drawer-shadow = "rgb(0 0 0 / .5)"
-# Rôles
+# Roles
 role-director = "#6a6f6e"
 role-none = "#6b7774"
 role-1 = "#0d6574"
@@ -54,7 +54,7 @@ role-4 = "#2f61a8"
 role-5 = "#2c7a4b"
 role-6 = "#a8456b"
 role-7 = "#867400"
-# Teintes
+# Hues
 tint-red = "#b3372f"
 tint-orange = "#b5561a"
 tint-yellow = "#8f6a00"
@@ -64,7 +64,7 @@ tint-blue = "#2f61a8"
 tint-violet = "#6a4fb0"
 tint-pink = "#a8456b"
 tint-on = "#ffffff"
-# Familles
+# Families
 family = "#6a4fb0"
 family-2 = "#0d6574"
 
@@ -75,13 +75,13 @@ surface = "#171d1e"
 sunk = "#0b0f10"
 raised = "#1e2627"
 docked = "#1e2627"
-# Encres et lignes
+# Inks and lines
 ink = "#e4ecea"
 ink2 = "#a3b2af"
 ink3 = "#83938f"
 line = "#2a3436"
 line2 = "#3d4a4c"
-# Accent et états
+# Accent and states
 accent = "#5cc3d1"
 on-accent = "#061416"
 human = "#f0a93a"
@@ -100,7 +100,7 @@ rail-ok = "#6cc58b"
 rail-warn = "#e0a63c"
 rail-bad = "#ef7d73"
 rail-info = "#78a6ee"
-# Humain, logo, échec plein, voiles et ombres
+# Human, logo, solid failure, veils and shadows
 human-on = "#1a1207"
 logo-tile = "#f4f6f8"
 bad-solid = "#ef7d73"
@@ -109,7 +109,7 @@ scrim = "rgb(0 0 0 / .6)"
 shadow = "rgb(0 0 0 / .35)"
 logo-ring = "rgb(255 255 255 / .1)"
 drawer-shadow = "rgb(0 0 0 / .5)"
-# Rôles
+# Roles
 role-director = "#a3b2af"
 role-none = "#8a9a96"
 role-1 = "#5cc3d1"
@@ -119,7 +119,7 @@ role-4 = "#78a6ee"
 role-5 = "#6cc58b"
 role-6 = "#ef8fb2"
 role-7 = "#e2cf3c"
-# Teintes
+# Hues
 tint-red = "#ef7d73"
 tint-orange = "#f09a5b"
 tint-yellow = "#d8c24a"
@@ -129,6 +129,6 @@ tint-blue = "#78a6ee"
 tint-violet = "#b9a2f2"
 tint-pink = "#ef8fb2"
 tint-on = "#0b1012"
-# Familles
+# Families
 family = "#b9a2f2"
 family-2 = "#5cc3d1"

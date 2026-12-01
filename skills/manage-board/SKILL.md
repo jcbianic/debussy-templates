@@ -1,49 +1,72 @@
 ---
 name: manage-board
-description: Comment configurer un board avec la CLI `debussy board` : états, équipe, apparence, types de carte, steward. Chemin sûr (lire, valider, puis éditer). À charger quand tu dois lire ou modifier la définition d'un board.
+description: How to configure a board with the `debussy board` CLI: states, team, appearance, card types, steward. Safe path (read, validate, then edit). Load it when you need to read or change a board's definition.
 ---
 
-# Configurer un board
+# Configuring a board
 
-La CLI est la source de vérité : ce skill donne l'ordre des gestes, pas la doc des commandes. Pour une option, `debussy board <commande> --help`. Ne devine ni un nom d'état, ni un type de carte, ni une icône, ni une couleur : lis-les.
+The CLI is the source of truth: this skill gives the order of gestures, not the command docs. For an option, `debussy board <command> --help`. Never guess a state name, a card type, an icon or a color: read them.
 
-Dans une commande, `<b>` est l'id du board (le nom de son fichier).
+In a command, `<b>` is the board's id (the name of its file).
 
-## 1. Lire d'abord
+## 1. Read first
 
-- `debussy board --help` : toutes les commandes.
-- `debussy board list` : les boards de l'instance.
-- `debussy board show --id <b>` : états, colonnes, clone, steward, journal.
-- `debussy board show --id <b> --workflow` : états et types de carte, en mots.
-- `debussy board show --id <b> --card-type <type>` : un type, ce que portent ses cartes et ce que son journal accepte.
-- `debussy board show --id <b> --definition` : le texte actif de la définition.
-- `debussy board file --id <b>` : le fichier du board face à la définition active (identique, modifié, invalide et pourquoi, absent).
+- `debussy board --help`: all the commands.
+- `debussy board list`: the instance's boards.
+- `debussy board show --id <b>`: states, columns, clone, steward, journal.
+- `debussy board show --id <b> --workflow`: states and card types, in words.
+- `debussy board show --id <b> --card-type <type>`: one type, what its cards carry and what its journal accepts.
+- `debussy board show --id <b> --definition`: the active text of the definition.
+- `debussy board file --id <b>`: the board's file against the active definition (identical, modified, invalid and why, absent).
 
-## 2. Choisir le geste le plus étroit
+## 2. Pick the narrowest gesture
 
-| Je veux changer | Geste |
+| I want to change | Gesture |
 |---|---|
-| nom, description, icône, couleur | `debussy board set --id <b> …` (ce qui n'est pas donné ne bouge pas) |
-| l'équipe | `debussy board recruit` (sans `--agent` : liste les recrutables), puis `--agent <a>` (et `--post` pour un poste) ; `debussy board dismiss --agent <a>` |
-| un type de carte | `debussy board type --id <b> --type <t> --brief "…"` : le steward l'écrit dans le fichier |
-| le steward, ce qui veille | `debussy board show` ; `debussy board stewards --id <b>` ; `debussy board tell` pour lui parler |
-| états, transitions, le reste | édition de la définition entière (ci-dessous) |
+| name, description, icon, color | `debussy board set --id <b> …` (what is not given does not move) |
+| the team | `debussy board recruit` (without `--agent`: lists who can be recruited), then `--agent <a>`; `debussy board dismiss --agent <a>` |
+| a card type | `debussy board type --id <b> --type <t> --brief "…"`: the steward writes it in the file |
+| the steward, what it watches | `debussy board show`; `debussy board stewards --id <b>`; `debussy board tell` to talk to it |
+| states, transitions, the rest | edit the whole definition (below) |
 
-Les valeurs d'icône et de couleur sont celles que Debussy connaît : si `board set` en refuse une, lis son message, ne la contourne pas.
+Icon and color values are the ones Debussy knows: if `board set` refuses one, read its message, do not work around it.
 
-## 3. Éditer la définition entière
+## 3. Editing the whole definition
 
-1. Pars du texte actif : `debussy board show --id <b> --definition`, copié dans un fichier de travail **hors de tout dépôt** (`${TMPDIR:-/tmp}/board-<b>/<b>.toml`).
-2. Modifie ce fichier.
-3. Valide : `debussy board check --file <chemin>`. Sortie 2 : la première erreur est dite, corrige-la et recommence. Un signalement de champ à migrer n'est pas une erreur, mais lis-le.
-4. Applique : `debussy board edit --id <b> --file <chemin>`. Le fichier est vérifié en entier ; en cas d'erreur, rien ne change.
-5. Relis : `debussy board file --id <b>` (« changed » : adopté au prochain passage), puis `board show --workflow`.
+1. Start from the active text: `debussy board show --id <b> --definition`, copied into a working file **outside any repository** (`${TMPDIR:-/tmp}/board-<b>/<b>.toml`).
+2. Edit that file.
+3. Validate: `debussy board check --file <path>`. Exit 2: the first error is reported, fix it and start again. A report of a field to migrate is not an error, but read it.
+4. Apply: `debussy board edit --id <b> --file <path>`. The file is checked in full; on error, nothing changes.
+5. Read back: `debussy board file --id <b>` ("changed": adopted at the next pass), then `board show --workflow`.
 
-Des exemples de définitions sont dans `boards/` de ce dépôt.
+Example definitions are in `boards/` of this repository.
 
-## Règles
+## Adapting an existing workflow
 
-- Un geste étroit (`set`, `recruit`, `type`) avant une édition entière.
-- Jamais d'`edit` sans `check` juste avant, sur le même fichier.
-- Ne supprime pas un board (`board delete`) : c'est l'acte du Directeur.
-- Un état ou un type que tu retires peut porter des cartes : regarde `board show` avant.
+To fit a board to a new need, start from its current definition, never from a blank file.
+
+1. **Read.** `debussy board show --id <b> --workflow` and `--definition`, then `debussy board file --id <b>` (is the file the active definition?). Set it against the closest example in `boards/` (`tailles.toml` for card sizes, `debussy-product.toml` for a full cycle with a lander and a task master) to see how the format expresses what you need.
+2. **List the gaps** between the board and the need, one line each: states, transitions (`from`), gates (`when`), card types, team, steward. Do not edit yet. If the need itself is unclear, ask the Director.
+3. **Narrowest gesture first.** What `set`, `recruit`/`dismiss` or `type` covers goes through them; only the rest goes into a whole edit.
+4. **Check, then edit**, on the same file (section 3), one coherent change at a time.
+5. **Verify.** `debussy board file --id <b>` says "changed", and `debussy board show --id <b> --workflow` shows the gaps closed and nothing else moved (compare with your copy of the old definition).
+6. **Safeguards.**
+   - A state or a type you retire may carry cards in progress: `debussy card list --board <b> --state <s>` first. Do not strand them: leave the state until it is empty, or ask the Director.
+   - A state or type id is a reference: add the new one and retire the old one rather than renaming it.
+   - A "field to migrate" report from `check` is not part of your change: leave those fields as they are and mention them, unless the need requires them.
+
+Signs a workflow can be tightened (signals to raise, not to fix unasked):
+
+- a state nothing enters (no `from` names it) or that nothing leaves and is not an end state;
+- a gate that blocks with no clear criterion (an artifact or decision whose description does not say what it must hold);
+- a post (steward, master, lander) with no agent, or an agent the instance does not declare;
+- two card types with the same states and the same brief, told apart by name only;
+- an artifact or decision that no gate uses and that nobody reads;
+- a state that appears in no column.
+
+## Rules
+
+- A narrow gesture (`set`, `recruit`, `type`) before a whole edit.
+- Never an `edit` without a `check` right before, on the same file.
+- Do not delete a board (`board delete`): it is the Director's act.
+- A state or a type you remove may carry cards: look at `board show` first.
