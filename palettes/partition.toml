@@ -68,6 +68,15 @@ tint-on = "#ffffff"
 family = "#5a49a6"
 family-2 = "#1d6f7d"
 
+# Composed tokens of the core's former palette (ADR 0093, D6), as colours; the others are composed by the console
+float = "#fbfbfd"
+glow = "rgb(0 0 0 / 0)"
+key-edge = "rgb(0 0 0 / .22)"
+hilite = "rgb(255 255 255 / .6)"
+texture = "rgb(27 34 54 / .06)"
+aura-a = "rgb(90 73 166 / .16)"
+aura-b = "rgb(58 103 176 / .14)"
+
 [dark]
 # Surfaces
 ground = "#12141f"
@@ -132,3 +141,11 @@ tint-on = "#12141f"
 # Families
 family = "#a99af0"
 family-2 = "#6cc6d2"
+# Composed tokens of the core's former palette (ADR 0093, D6), as colours; the others are composed by the console
+float = "#181b29"
+glow = "rgb(0 0 0 / 0)"
+key-edge = "rgb(0 0 0 / .4)"
+hilite = "rgb(255 255 255 / .06)"
+texture = "rgb(230 232 243 / .06)"
+aura-a = "rgb(169 154 240 / .16)"
+aura-b = "rgb(132 170 240 / .14)"

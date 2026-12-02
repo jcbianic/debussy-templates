@@ -26,14 +26,14 @@ Only the default branch counts: there is no branch per Debussy version.
 - One file per template, with no index or side metadata.
 - Agents: `agents/<word>.toml`.
 - Avatars: `avatars/<word>.png`, a raster image of 2 MiB at most. Never SVG.
-- Palettes: `palettes/<word>.toml`, a `name` and two tables `[light]` and `[dark]` giving each of the console's color tokens (hexadecimal, `rgb()` or `hsl()` only; `docked` opaque). No style, no CSS: composite tokens are the console's (ADR 0093, D6). An error reads `BAD_PALETTE`, with the key and the mode.
-- Styles: `styles/<word>.toml`, a `name`, a `base` (one of the console's styles) and keys with typed, bounded values (fonts, radii, headings, density, elevation, glass, texture). No CSS: an unknown key or an out-of-bounds value reads `BAD_STYLE`, with the key (ADR 0093, D10).
+- Palettes: `palettes/<word>.toml`, a `name` and two tables `[light]` and `[dark]` giving each of the console's color tokens (hexadecimal, `rgb()` or `hsl()` only; `docked` opaque). No style, no CSS. A mode may also give, as colors, the composite tokens (`float`, `glow`, `key-edge`, `cast`, `hilite`, `texture`, `aura-a`, `aura-b`, `accent-fill`); `glow` is then the color of the glow, and a transparent color puts it out. The ones it does not give are composed by the console (ADR 0093, D6, amended by card 313). An error reads `BAD_PALETTE`, with the key and the mode.
+- Styles: `styles/<word>.toml`, a `name`, a `base` (one of the console's styles) and keys with typed, bounded values: fonts (`font-ui`, `font-display`), radii (`radius`, `panel-radius`, `round` 0 to 99 px for the pills), headings (`title-size`, `title-weight`, `title-case`, `title-tracking` −0.05 to 0.1 em), labels (`label-tracking` 0 to 0.3 em, `font-label` `ui` or `mono`), `stroke` (1 to 3 px), `density`, `elevation` (`flat`, `soft`, `hard`, `print` = a 3 px hard shadow, `lip`), `glass`, `texture` (`none`, `grid`, `dots`, `grain`, `aura`, `aura-grid`) and `texture-size`. No CSS: an unknown key or an out-of-bounds value reads `BAD_STYLE`, with the key (ADR 0093, D10).
 - No `template` line in an agent.
 - No `README` or `CREDITS` in `avatars/`: it would show up as an avatar. Credits are at the root, in `CREDITS.md`.
 
 ## Compatibility
 
-The reference is Debussy's latest published tag, today `v0.2.0-nightly.15`. Styles can only be pulled with the first nightly that contains card 166 (#977): no tag contains it yet, `nightly.12` neither. A template cites a `debussy …` command only once it is published in this reference.
+The reference is Debussy's latest published tag, today `v0.2.0-nightly.15`. Styles can only be pulled with the first nightly that contains card 166 (#977). The five keys `title-tracking`, `label-tracking`, `font-label`, `stroke`, `round`, the `dots` texture and the `print` elevation (card 313, T1), and the composite tokens in palettes (card 313, T1b), need the first nightly that contains them: no tag does yet. An instance on an older nightly reads these files as `BAD_STYLE` (unknown key or word) or `BAD_PALETTE` (unknown token): pin a newer nightly before pulling them. A template cites a `debussy …` command only once it is published in this reference.
 
 ## Avatars
 
@@ -46,9 +46,9 @@ The reference is Debussy's latest published tag, today `v0.2.0-nightly.15`. Styl
 
 - `palettes/lanterne-8-bits.toml`: the lantern night, indigo and gold; cream paper in light mode.
 - `palettes/la-mer.toml`: Prussian-blue print, vermilion and sea foam, clearly distinct from the Estampe palette shipped with Debussy.
-- `palettes/clavier.toml`, `contraste.toml`, `estampe.toml`, `partition.toml`, `strip.toml`: the palettes the core shipped before being reduced to its single skin, Orbite. Same colors, in light and dark.
+- `palettes/clavier.toml`, `estampe.toml`, `partition.toml`, `strip.toml`: the palettes the core shipped before being reduced to its single skin, Orbite. Same colors, in light and dark, with the composite tokens (shadow, key edge, highlight, texture, auras) written as colors. The Contraste palette stays in the core (AAA) and is not offered here. Clavier's inset glow on what is active has no color form and is lost.
 
-In each one, "human" is kept far from "failure", and text and states keep a contrast of at least 4.5:1 on the ground and the surface, in light and dark alike. Palettes are pulled from the Bibliothèque of an instance on `nightly.15` or newer, then chosen in Apparence.
+In each one, "human" is kept far from "failure", and text and states keep a contrast of at least 4.5:1 on the ground and the surface, in light and dark alike. Palettes are pulled from the Bibliothèque of an instance on `nightly.15` or newer (the four above need the nightly that carries card 313, T1b), then chosen in Apparence.
 
 ## Styles
 
@@ -61,7 +61,7 @@ All styles sit on the `orbite` base, the only style the core ships.
 - `styles/partition.toml`: editorial and calm: serif headings (Newsreader), airy, flat.
 - `styles/strip.toml`: dense, almost square, flat.
 
-A style carries no CSS: some traits of the original CSS have no key (the 2 px stroke width of `contraste`, the dot pattern of `contraste`, the 4 px lip of `clavier`'s keys, label weight and spacing). They fall back to the `orbite` base or to the closest approximation.
+A style carries no CSS, but the grammar now says every trait of the styles the core shipped: `stroke`, `round`, label and title tracking, label font, the `dots` texture (`contraste`, 2 px stroke) and the `print` elevation (`estampe`, 3 px). Each style writes its five newer keys in full rather than inheriting `orbite`'s values.
 
 ## Skills and boards
 
