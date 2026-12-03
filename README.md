@@ -1,6 +1,6 @@
 # debussy-templates
 
-Agent templates, avatars, palettes and styles to pull into a [Debussy](https://github.com/jcbianic/debussy) instance. The repository holds only data files: nothing to install, nothing to build.
+Agent templates, avatars, palettes and styles to pull into a [Debussy](https://github.com/jcbianic/debussy) instance. The repository holds data files and a few skills' small scripts (`skills/curtain/draw.mjs`, with its test): nothing to install, nothing to build.
 
 ## Plug in the repository and pull
 
@@ -70,6 +70,7 @@ A style carries no CSS: some traits of the original CSS have no key (the 2 px st
 - `skills/manage-agent/`: a skill on agents with `debussy agent` (`list`, `show`, `create`, `merge`) and the format of `agents/<word>.toml`.
 - `skills/fix-instance/`: a skill for putting an instance back in order (unreadable agents, invalid board, missing skills, change not picked up): read, diagnose, repair with the narrowest gesture, verify; the ledger is out of scope.
 - `skills/remonter-a-debussy/`: a skill to carry a need to the Debussy product as a GitHub issue: the ladder (use, version, config, extension, product) with a proof per rung, an allow-list check, a draft the user reads at a gate before anything is published. `references/board-type.md` gives the `upstream` card type to add to the instance's own board; needs `v0.2.0-nightly.15` (`card request`).
+- `skills/curtain/`: a skill to draw an instance's waiting screen (the curtain): at most three questions, then `curtain.svg`, the `[instance] curtain` line, and `debussy instance curtain` to check it; `draw.mjs` writes the scene.
 - `agents/instance-steward.toml`: the instance's steward (Satie persona, faceless): it carries `fix-instance` and `remonter-a-debussy`, repairs with narrow, verified gestures, and is the handler of the `upstream` type; it has neither the ledger nor irreversible acts.
 - `boards/`: two example boards, `tailles.toml` and `debussy-product.toml`. The latter keeps the old form of the format: `debussy board check --file` accepts it but reports fields to migrate.
 

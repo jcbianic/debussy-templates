@@ -31,7 +31,7 @@ Fichier ASCII, 512 Kio au plus, 32 calques au plus. **Une ligne est un calque** 
 PATH := <path class="curtain__ROLE" d="D"/>  |  <path style="fill:url(#curtain-dROLE-L)" d="D"/>
 ROLE := night|haze|ink|shine|moon|accent|star|sea      L := 1..15      D := [Mmhvz0-9 .-]+
 MOD  := rise|fade (entrée)   frame|rest|twinkle|drift|shoot|bob (boucle ; une au plus ; `rest` seulement avec `frame`)
-X Y W H : entiers dans le monde 480×432 (W ≤ 960 pour `drift`)   S : secondes, 0.2 à 60 ; `frame` exige period et at, `twinkle` period
+X Y W H : entiers dans le monde 480×432 (W ≤ 960 pour `drift`)   S : secondes, 0.2 à 60 pour period, 0 à 60 pour at ; `frame` exige period et at, `twinkle` period
 ```
 
 Tout le reste est refusé : `<script>`, `foreignObject`, `on*`, `href`, `<style>`, `&`, `<!`, un `url()` autre que `#curtain-d…`, un rôle ou un mouvement inconnu, un nombre non entier. Pas de `<defs>` ni de `<pattern>` : les motifs de tramage (`curtain-dROLE-L`) sont posés par la coque.
