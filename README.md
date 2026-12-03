@@ -24,7 +24,8 @@ Only the default branch counts: there is no branch per Debussy version.
 ## Format
 
 - One file per template, with no index or side metadata.
-- Agents: `agents/<word>.toml`.
+- Agents: `agents/<word>.toml`, with no `[persona]` block: who plays an agent is the instance's choice (ADR 0096).
+- Personas: `personas/<word>.toml`, a `name`, a `personality` and a `face` (an avatar of this repository, `avatars/…`). Pulled with `debussy instance personas pull`; the cast (`cast.toml`) is never written by a template.
 - Avatars: `avatars/<word>.png`, a raster image of 2 MiB at most. Never SVG.
 - Palettes: `palettes/<word>.toml`, a `name` and two tables `[light]` and `[dark]` giving each of the console's color tokens (hexadecimal, `rgb()` or `hsl()` only; `docked` opaque). No style, no CSS. A mode may also give, as colors, the composite tokens (`float`, `glow`, `key-edge`, `cast`, `hilite`, `texture`, `aura-a`, `aura-b`, `accent-fill`); `glow` is then the color of the glow, and a transparent color puts it out. The ones it does not give are composed by the console (ADR 0093, D6, amended by card 313). An error reads `BAD_PALETTE`, with the key and the mode.
 - Styles: `styles/<word>.toml`, a `name`, a `base` (one of the console's styles) and keys with typed, bounded values: fonts (`font-ui`, `font-display`), radii (`radius`, `panel-radius`, `round` 0 to 99 px for the pills), headings (`title-size`, `title-weight`, `title-case`, `title-tracking` −0.05 to 0.1 em), labels (`label-tracking` 0 to 0.3 em, `font-label` `ui` or `mono`), `stroke` (1 to 3 px), `density`, `elevation` (`flat`, `soft`, `hard`, `print` = a 3 px hard shadow, `lip`), `glass`, `texture` (`none`, `grid`, `dots`, `grain`, `aura`, `aura-grid`) and `texture-size`. No CSS: an unknown key or an out-of-bounds value reads `BAD_STYLE`, with the key (ADR 0093, D10).
@@ -70,8 +71,8 @@ A style carries no CSS, but the grammar now says every trait of the styles the c
 - `skills/manage-agent/`: a skill on agents with `debussy agent` (`list`, `show`, `create`, `merge`) and the format of `agents/<word>.toml`.
 - `skills/fix-instance/`: a skill for putting an instance back in order (unreadable agents, invalid board, missing skills, change not picked up): read, diagnose, repair with the narrowest gesture, verify; the ledger is out of scope.
 - `skills/remonter-a-debussy/`: a skill to carry a need to the Debussy product as a GitHub issue: the ladder (use, version, config, extension, product) with a proof per rung, an allow-list check, a draft the user reads at a gate before anything is published. `references/board-type.md` gives the `upstream` card type to add to the instance's own board; needs `v0.2.0-nightly.15` (`card request`).
-- `agents/instance-steward.toml`: the instance's steward (Satie persona, faceless): it carries `fix-instance` and `remonter-a-debussy`, repairs with narrow, verified gestures, and is the handler of the `upstream` type; it has neither the ledger nor irreversible acts.
-- `boards/`: two example boards, `tailles.toml` and `debussy-product.toml`. The latter keeps the old form of the format: `debussy board check --file` accepts it but reports fields to migrate.
+- `agents/instance-steward.toml`: the instance's steward (offered with the Satie persona, faceless): it carries `fix-instance` and `remonter-a-debussy`, repairs with narrow, verified gestures, and is the handler of the `upstream` type; it has neither the ledger nor irreversible acts.
+- `boards/`: two example boards, `tailles.toml` and `debussy-product.toml`. Both are written in the current form of the format (`steward`, `handler`).
 
 The other skills the agents cite show as "missing" when pulling until their source is plugged in. They are public:
 
