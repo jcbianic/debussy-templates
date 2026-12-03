@@ -48,7 +48,6 @@ export function rim(l, sil, rimC, lx, ly) {
 
 /** The roles a pixel's colour number stands for (1..8); the stylesheet decides what each looks like. */
 export const ROLE = ["", "night", "haze", "ink", "shine", "moon", "accent", "star", "sea"];
-const usedPatterns = new Set();
 /** The inner SVG of a layer: solid colours as strokes, each dithered (colour, level) as merged rectangles filled with its pattern. */
 export function enc(l) {
   const solids = {}, dith = {};
@@ -64,7 +63,7 @@ export function enc(l) {
   }
   let out = Object.keys(solids).map((c) => `<path class="curtain__${ROLE[c]}" d="${solids[c].d.replace(/ -/g, "-")}"/>`).join("");
   for (const v of Object.keys(dith)) {
-    const c = (v / 32) | 0, L = v % 32; usedPatterns.add(`${c}-${L}`);
+    const c = (v / 32) | 0, L = v % 32;
     // merge identical runs of consecutive rows into rectangles
     const rects = [], active = new Map();
     const byRow = new Map(); for (const r of dith[v]) (byRow.get(r[2]) ?? byRow.set(r[2], []).get(r[2])).push(r);
@@ -87,16 +86,12 @@ export function enc(l) {
 }
 
 /** One positioned <svg> for one or several layers (drawn in order), cropped to their union bbox, on one line: the position in whole
- *  pixels of the world, as properties. `mods` are the layer's modifiers (`back`, `twinkle`…), `extra` more properties. */
+ *  pixels of the world, as properties. `mods` are the layer's modifiers (`rise`, `twinkle`…; none: a fixed layer), `extra` more properties. */
 export function svgOf(mods, layers, extra = "") {
   let bb = null;
   for (const l of layers) { const b = l.bbox(); if (!b) continue; bb = bb ? [Math.min(bb[0], b[0]), Math.min(bb[1], b[1]), Math.max(bb[2], b[2]), Math.max(bb[3], b[3])] : b; }
   if (!bb) return "";
   const [x0, y0, x1, y1] = bb, w = x1 - x0 + 1, h = y1 - y0 + 1;
-  const cls = ["curtain__layer", ...mods.split(" ").map((m) => `curtain__layer--${m}`)].join(" ");
+  const cls = ["curtain__layer", ...mods.split(" ").filter(Boolean).map((m) => `curtain__layer--${m}`)].join(" ");
   return `<svg class="${cls}" viewBox="${x0} ${y0} ${w} ${h}" style="--sk-x:${x0};--sk-y:${y0};--sk-w:${w};--sk-h:${h}${extra}" aria-hidden="true">${layers.map(enc).join("")}</svg>`;
 }
-
-/** Forget the patterns used: a scene starts from none. */
-export const reset = () => usedPatterns.clear();
-

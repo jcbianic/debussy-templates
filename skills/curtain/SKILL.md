@@ -9,13 +9,11 @@ La console affiche, quand elle attend, une scène. Sans scène déclarée, elle 
 
 ## Trois questions au plus
 
-Pose-les ensemble, en une fois, et passe à la suite avec des défauts raisonnables si le Directeur ne répond qu'en partie :
+Lis d'abord le Product de l'instance (son `README`, son icône) et **propose un point de départ** au Directeur, avec ces trois questions posées ensemble, en une fois. Passe à la suite avec des défauts raisonnables si le Directeur ne répond qu'en partie :
 
 1. **Le motif** : que montre la scène ?
 2. **L'ambiance** : nuit ou papier, calme ou vivant.
 3. **Reprendre l'icône et les couleurs de l'instance ?** Les couleurs deviennent des **rôles** : tu choisis ceux qui s'en approchent. Une scène ne porte jamais de couleur.
-
-Le point de départ est tiré du Product de l'instance : lis son `README` et regarde son icône avant de dessiner.
 
 ## Règles de style
 
@@ -40,18 +38,16 @@ Tout le reste est refusé : `<script>`, `foreignObject`, `on*`, `href`, `<style>
 
 ## Dessiner
 
-`draw.mjs` (à côté de ce fichier) donne les primitives : `Layer` (`set`, `hline`, `rect`, `disc`, `line`, `poly`, `dset` pour un point tramé), `rng`/`noise2`/`fbm1` pour du bruit déterministe, `svgOf(mods, [layers])` qui écrit **une ligne** de scène (rôles de 1 à 8 : night, haze, ink, shine, moon, accent, star, sea). Écris un petit script qui dessine les calques de l'arrière vers l'avant, un `svgOf` par ligne, graines fixes, et sa sortie dans `curtain.svg`. Garde le script hors du dépôt de l'instance, ou jette-le.
+`draw.mjs` (à côté de ce fichier) donne les primitives : `Layer` (`set`, `hline`, `rect`, `disc`, `line`, `poly`, `dset` pour un point tramé), `rng`/`noise2`/`fbm1` pour du bruit déterministe, `svgOf(mods, [layers], extra)` qui écrit **une ligne** de scène (`mods` : les mouvements séparés par des espaces, `""` pour un calque fixe ; `extra` : les propriétés de durée, que `frame` et `twinkle` exigent, par exemple `";--sk-period:2.8s;--sk-at:0.7s"` pour `frame`, `";--sk-period:3s"` pour `twinkle` ; rôles de 1 à 8 : night, haze, ink, shine, moon, accent, star, sea). Écris un petit script qui dessine les calques de l'arrière vers l'avant, un `svgOf` par ligne, graines fixes, et sa sortie dans `curtain.svg`. Garde le script hors du dépôt de l'instance, ou jette-le.
 
 ## Poser la scène
 
 1. Écris `curtain.svg` à la racine du dépôt de l'instance.
-2. Ajoute dans son fichier de configuration, section `[instance]` :
+2. Ajoute dans son `debussy.toml`, section `[instance]` :
    ```toml
    [instance]
    curtain = "curtain.svg"
    ```
    Le chemin est relatif au dépôt de l'instance, et reste dans son dossier.
-3. Recharge la console : la ligne est relue à chaque demande, sans redémarrage. Retirer la ligne rend le lac.
-
-<!-- À ajouter une fois `debussy instance curtain` publiée dans la référence du README (règle de la bibliothèque) :
-     lancer la commande, et si elle refuse le fichier (ligne et raison données), corriger et recommencer. -->
+3. Vérifie le résultat : `debussy instance curtain`. Si la commande refuse le fichier, elle donne la ligne et la raison : corrige et recommence.
+4. Recharge la console : la ligne est relue à chaque demande, sans redémarrage. Retirer la ligne rend le lac.
