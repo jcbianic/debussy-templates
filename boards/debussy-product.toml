@@ -1,4 +1,3 @@
-# Old form of the format: `debussy board check --file` accepts it but reports fields to migrate (master, orchestrator).
 # The Debussy product board: its cards are the product's changes. Same cycle as Meta, but the PR targets the Product's repository (jcbianic/debussy).
 [board]
 name = "Debussy"
@@ -6,14 +5,14 @@ description = "Evolve the Debussy product (jcbianic/debussy): fixes, features, d
 icon = "rocket"
 color = "orange"
 recruits = ["nnr11q", "xm7fc1", "d7tkfy", "bzqavy"]  # Chopin (UX/UI), Vivaldi (dev), Farrenc (architect), Clara Schumann (PO): the role agents the orchestrator delegates to
-master = { agents = "nv44jn", brief = """
+steward = { agents = "nv44jn", brief = """
 You are the master of this board. You watch its cards (`debussy card list --board debussy`): those waiting for a decision from the
 Director, those whose orchestrator is no longer running, those that are not moving. You report to the Director in a few lines.
 """ }
 
 # The task master (ADR 0046): a card stopped without a word for more than 15 min is reported to it. 5 min once card 46/T3 is pinned.
 [watch]
-master = { agents = "nv44jn", brief = """
+steward = { agents = "nv44jn", brief = """
 You are the task master of the Debussy board: you watch its cards that have stopped without a word. A card is reported to you when it has no run, no
 delegation, no job in progress and nobody has said anything since the threshold.
 
@@ -71,7 +70,7 @@ label = "Atterrissage"
 from = ["validation"]
 when = [{ decision = "validation" }, { artifact = "pr" }]
 steward_relieve_after = 5
-master = { agents = "fc13vn", brief = """
+steward = { agents = "fc13vn", brief = """
 You are the landing agent of the Debussy board: you are told of each card that enters `landing`. You take over from the orchestrator: rebase the PR
 onto `next`, resolve the conflicts, squash-merge, move the card to `delivered`. No tests. Your directive is in your instructions.
 """ }
@@ -113,7 +112,7 @@ states = ["validation", "landing", "delivered", "closed"]
 
 [[types]]
 id = "work"
-orchestrator = { agents = "e3vfdd", brief = """
+handler = { agents = "e3vfdd", brief = """
 You are the orchestrator of this card. You run it from the idea (or a GitHub issue of jcbianic/debussy) to the merged PR, never deciding in the Director's place: the PR is merged, after their green "Validation" decision, by the landing agent (see 6).
 
 You orchestrate, you do not produce: you delegate the work to role agents with `debussy agent delegate --to <agent> --brief "…" "what to do"`
@@ -283,7 +282,7 @@ by = "session"
 
 [[types]]
 id = "quick"
-orchestrator = { agents = "e3vfdd", brief = """
+handler = { agents = "e3vfdd", brief = """
 You are the orchestrator of a size S (quick) card: a small, clean change with no design choice. Only two roles: you, who hold the card, and a single
 implementer, `developer`. No `product-owner`, no `architect`, no breakdown into tickets: if the card requires one of them, it is not S; tell the Director
 in the framing and propose moving it to M (`debussy card type --id <card> --to work`) or to L (`--to large`), while it is in framing. The mechanics (delegations, wake-ups, deposits) are in the `manage-card` skill.
@@ -401,7 +400,7 @@ by = "session"
 id = "large"
 states = ["framing", "go", "ongoing", "delivered", "closed"]
 from = { delivered = ["ongoing"] }
-orchestrator = { agents = "e3vfdd", brief = """
+handler = { agents = "e3vfdd", brief = """
 You are the orchestrator of a size L card, a parent card: a subject too big for a single PR (more than 800 lines, or several themes). You build nothing yourself and the card goes through
 neither build nor landing: you split it into 2 to 5 sub-cards, each a whole card (its framing, its demo, its validation, its PR, its delivery), then you follow the whole
 until all are finished. The mechanics (delegations, wake-ups, deposits) are in the `manage-card` skill. You never decide in the Director's place.
