@@ -1,0 +1,80 @@
+skill = "impeccable"
+version = "2fc5e1459efb" # scripts/VERSION 0.1.31
+keep = [".impeccable/"]
+# live, live-generate, live-resume: a dev server and a browser overlay. serve-question: a local page.
+# generate: the fast lane into live mode; on a card, write the variants yourself into one prototype page.
+forbid = ["live", "generate", "live-generate", "live-resume", "serve-question"]
+
+[[moment]]
+at = "init"
+does = "question"
+hint = "The card answers: never conclude \"no one is there\" and never label a fact as deduced for lack of an answer."
+
+[[moment]]
+at = "PRODUCT.md"
+does = "note"
+name = "product-{card}.md"
+hint = "One [Pn] per fact to confirm; commit the file only once approved."
+
+[[moment]]
+at = "shape"
+does = "question"
+hint = "Two or three questions per round, with recommend and why filled in."
+
+[[moment]]
+at = "shape brief"
+does = "note"
+name = "shape-{card}.md"
+hint = "One [Pn] per decision of the brief."
+
+[[moment]]
+at = ".impeccable/mocks/decision/"
+does = "choice"
+name = "directions-{card}.html"
+hint = "The directions round of new-work or visualize: one section per card of the round, and a questionnaire directions-{card}.toml with one option per card plus \"start over\"."
+
+[[moment]]
+at = "generate"
+does = "choice"
+name = "variants-{card}.html"
+hint = "Write the variants yourself into a single page, never through the live path."
+
+[[moment]]
+at = "critique"
+does = "report"
+name = "critique-{card}.md"
+hint = "Score first (/40, or the applicable maximum). Closing questions go into a questionnaire deposited after the report, never \"Questions skipped\"."
+
+[[moment]]
+at = "audit"
+does = "report"
+name = "audit-{card}.md"
+
+[[moment]]
+at = "DESIGN.md"
+does = "note"
+name = "design-{card}.md"
+
+[[moment]]
+at = "polish"
+does = "code"
+
+[[moment]]
+at = "layout"
+does = "code"
+
+[[moment]]
+at = "typeset"
+does = "code"
+
+[[moment]]
+at = "clarify"
+does = "code"
+
+[[moment]]
+at = "adapt"
+does = "code"
+
+[[moment]]
+at = "harden"
+does = "code"
