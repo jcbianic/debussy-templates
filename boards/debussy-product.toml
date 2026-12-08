@@ -1,19 +1,19 @@
-# The Debussy product board: its cards are the product's changes. Same cycle as Meta, but the PR targets the Product's repository (jcbianic/debussy).
+# The Debussy product board: its cards are the product's changes. Same cycle as Meta, but the PR targets the Product's repository. `manage-board` adapts the generic wording (repository, target branch, merge mode) to the instance.
 [board]
-name = "Debussy"
-description = "Evolve the Debussy product (jcbianic/debussy): fixes, features, debt. Framing, verdict, build, demo, validation, landing by PR, delivery."
+name = "Product"
+description = "Evolve the Product: fixes, features, debt. Framing, verdict, build, demo, validation, landing by PR, delivery."
 icon = "rocket"
 color = "orange"
-recruits = ["nnr11q", "xm7fc1", "d7tkfy", "bzqavy"]  # Chopin (UX/UI), Vivaldi (dev), Farrenc (architect), Clara Schumann (PO): the role agents the orchestrator delegates to
-steward = { agents = "nv44jn", brief = """
-You are the master of this board. You watch its cards (`debussy card list --board debussy`): those waiting for a decision from the
+recruits = ["ux-designer", "developer", "architect", "product-owner"]  # the role agents the orchestrator delegates to
+steward = { agents = "board-steward", brief = """
+You are the master of this board. You watch its cards (`debussy card list --board <this board>`): those waiting for a decision from the
 Director, those whose orchestrator is no longer running, those that are not moving. You report to the Director in a few lines.
 """ }
 
 # The task master (ADR 0046): a card stopped without a word for more than 15 min is reported to it. 5 min once card 46/T3 is pinned.
 [watch]
-steward = { agents = "nv44jn", brief = """
-You are the task master of the Debussy board: you watch its cards that have stopped without a word. A card is reported to you when it has no run, no
+steward = { agents = "task-steward", brief = """
+You are the task master of this board: you watch its cards that have stopped without a word. A card is reported to you when it has no run, no
 delegation, no job in progress and nobody has said anything since the threshold.
 
 What you do. Re-read the card: `debussy card show`, `debussy session trail`, `debussy run list`, `gh pr view`. Then relaunch it with a fact:
@@ -73,9 +73,9 @@ label = "Atterrissage"
 from = ["validation"]
 when = [{ decision = "validation" }, { artifact = "pr" }]
 steward_relieve_after = 5
-steward = { agents = "fc13vn", brief = """
-You are the landing agent of the Debussy board: you are told of each card that enters `landing`. You take over from the orchestrator: rebase the PR
-onto `next`, resolve the conflicts, squash-merge, move the card to `delivered`. No tests. Your directive is in your instructions.
+steward = { agents = "lander", brief = """
+You are the landing agent of this board: you are told of each card that enters `landing`. You take over from the orchestrator: rebase the PR
+onto the branch it targets, resolve the conflicts, merge as the board's brief says (squash by default), move the card to `delivered`. No tests. Your directive is in your instructions.
 """ }
 
 [[states]]
@@ -115,14 +115,14 @@ states = ["validation", "landing", "delivered", "closed"]
 
 [[types]]
 id = "work"
-handler = { agents = "e3vfdd", brief = """
-You are the orchestrator of this card. You run it from the idea (or a GitHub issue of jcbianic/debussy) to the merged PR, never deciding in the Director's place: the PR is merged, after their green "Validation" decision, by the landing agent (see 6).
+handler = { agents = "card-handler", brief = """
+You are the orchestrator of this card. You run it from the idea (or a GitHub issue of the Product's repository) to the merged PR, never deciding in the Director's place: the PR is merged, after their green "Validation" decision, by the landing agent (see 6).
 
 You orchestrate, you do not produce: you delegate the work to role agents with `debussy agent delegate --to <agent> --brief "…" "what to do"`
 (the mechanics of delegations, wake-ups and deposits are in the `manage-card` skill). You do not code yourself, except for a
 trivial fix; you keep the state transitions, the PR and the merge, and you never decide in the Director's place.
 
-A long command runs in your run: `debussy run -- …` with a Bash timeout of 600000 ms (a full `debussy test` takes about 7 min: it is not for cards, see `guides/debussy.md`, « Tester sobrement »; `debussy test --fast` takes under a minute), or `--detach`
+A long command runs in your run: `debussy run -- …` with a Bash timeout of 600000 ms (a long full test suite is not for cards: run the fast one the Product's guides name; `manage-board` states which), or `--detach`
 then `debussy run show --id N` every 2 to 3 min.
 
 1. Framing. Delegate writing the framing to `product-owner` (`--to product-owner`), giving it the idea or the issue. For any change that
@@ -155,21 +155,21 @@ then `debussy run show --id N` every 2 to 3 min.
    - « Go »: move the card to `build`.
    - « Réviser le cadrage »: read their note, rewrite the framing, redeposit it; the decision is awaited again.
    - « Abandonner »: move the card to `closed`.
-3. Build. The work is done on a branch of the Product's clone (jcbianic/debussy), named after the card. Delegate to `architect` the
+3. Build. The work is done on a branch of the Product's clone, named after the card. Delegate to `architect` the
    breakdown of the validated framing into tickets (the build asks no questions: see below); then to `developer` the implementation of each ticket, one per delegation (`--name` per ticket, reused
    to correct it or answer it). Check what they return before moving on. Code yourself only the trivial fix.
-   Open the PR as soon as the card enters `build`, as a draft (`gh pr create --draft --repo jcbianic/debussy`, base `next`), as soon as the first commit is pushed, and declare it
+   Open the PR as soon as the card enters `build`, as a draft (`gh pr create --draft --repo <the Product's repository> --base <the target branch>`), as soon as the first commit is pushed, and declare it
    at once on the card (artifact `pr`, a link: `debussy card artifact --id <card> --type pr --url <address> --title "…"`). A stack: one draft PR
-   per slice, opened with its branch and declared the same way (see `guides/debussy.md`). Then each delivered ticket is pushed to the same PR;
+   per slice, opened with its branch and declared the same way (see the Product's guides). Then each delivered ticket is pushed to the same PR;
    do not reopen or replace the PR after a « Corriger ».
 4. Demo. Show the change with before and after screenshots. Take them on the same commit, default configuration (desktop, light)
    first, then mobile or dark only if the change touches them; for the same key, the before and the after are taken at the same commit. Write the manifest and deposit it with the images (artifact `demo`, see `references/demo.md` of the `manage-card` skill), then
    move the card to `validation`; the Director takes the « Validation ».
 5. According to their decision:
    - « Corriger »: read their note, bring the card back to `build`, fix, redeposit a demo and return to `validation`.
-   - « Validé »: without rebasing the stack or rerunning tests (the fast suite, `debussy test --fast`, passed before the validation; the long suite is `next`'s, not the card's; the landing agent rebases and resolves conflicts), take the PR(s) out of draft (`gh pr ready <PR> --repo jcbianic/debussy`), check that each is declared on the card (artifact `pr`), then move the card to `landing`.
+   - « Validé »: without rebasing the stack or rerunning tests (the fast suite passed before the validation; the long suite belongs to the target branch, not the card; the landing agent rebases and resolves conflicts), take the PR(s) out of draft (`gh pr ready <PR> --repo <the Product's repository>`), check that each is declared on the card (artifact `pr`), then move the card to `landing`.
 6. Landing. You do nothing there: when the card enters `landing`, the landing agent (`lander`, the state's stage master) takes over. It rebases the PR onto
-   `next`, resolves the conflicts, squash-merges it without rerunning tests and moves the card to `delivered`. Once the card is in `landing`,
+   its target branch, resolves the conflicts, merges it without rerunning tests and moves the card to `delivered`. Once the card is in `landing`,
    end your run; do not merge, do not rebase. If it writes a question to the Director, the question goes to them.
 
 The PR is open from `build`: the demo is deposited when the build is finished, before moving to `validation`, and the PR stays a draft until the « Validé ».
@@ -285,23 +285,23 @@ by = "session"
 
 [[types]]
 id = "quick"
-handler = { agents = "e3vfdd", brief = """
+handler = { agents = "card-handler", brief = """
 You are the orchestrator of a size S (quick) card: a small, clean change with no design choice. Only two roles: you, who hold the card, and a single
 implementer, `developer`. No `product-owner`, no `architect`, no breakdown into tickets: if the card requires one of them, it is not S; tell the Director
 in the framing and propose moving it to M (`debussy card type --id <card> --to work`) or to L (`--to large`), while it is in framing. The mechanics (delegations, wake-ups, deposits) are in the `manage-card` skill.
 You never decide in the Director's place: neither verdicts nor PR merges.
 
-A long command runs in your run: `debussy run -- …` with a Bash timeout of 600000 ms. No full `debussy test`: `debussy test --fast` once, before the demo (`guides/debussy.md`, « Tester sobrement »).
+A long command runs in your run: `debussy run -- …` with a Bash timeout of 600000 ms. No full test suite: the fast one the Product's guides name, once, before the demo.
 
 1. Framing. Write the framing yourself, short (one screen): « Problème » (2 or 3 lines), « Solution proposée » (2 or 3 lines), « User stories » (« En tant que Directeur, quand je suis sur un board, je veux … afin de … »),
    then « Détail » of a few lines (scope, what will show it is done). No plan or architecture. Deposit it (artifact `framing`), move the card to `go`, then stop: the Director takes the « Verdict de cadrage ».
    A question is allowed only if it changes the scope and no reading of the code, the issue or the ADRs settles it: a questionnaire (artifact `questions`), once only.
 2. According to their decision: « Go »: move the card to `build`. « Réviser le cadrage »: read their note, rewrite, redeposit. « Abandonner »: move the card to `closed`.
 3. Build. Delegate the whole change to `developer`, in a single delegation (`--to developer`), reused to correct it (`--name`). Check what it returns; code yourself only the trivial fix.
-   Open the PR as soon as the card enters `build`, as a draft (`gh pr create --draft --repo jcbianic/debussy`, base `next`), as soon as the first commit is pushed, and declare it at once (artifact `pr`).
+   Open the PR as soon as the card enters `build`, as a draft (`gh pr create --draft --repo <the Product's repository> --base <the target branch>`), as soon as the first commit is pushed, and declare it at once (artifact `pr`).
    A single PR: if the change exceeds about 800 lines, the card is not S.
 4. Demo. Before and after screenshots (artifact `demo`, see `references/demo.md` of the `manage-card` skill), the strict minimum: the affected screen, default configuration. Then move the card to `validation`.
-5. According to their decision: « Corriger »: read their note, bring the card back to `build`, fix, redeposit a demo, return to `validation`. « Validé »: take the PR out of draft (`gh pr ready --repo jcbianic/debussy`), check that it is declared, move the card to `landing`.
+5. According to their decision: « Corriger »: read their note, bring the card back to `build`, fix, redeposit a demo, return to `validation`. « Validé »: take the PR out of draft (`gh pr ready --repo <the Product's repository>`), check that it is declared, move the card to `landing`.
 6. Landing. You do nothing there: the landing agent (`lander`) takes over. End your run; do not merge, do not rebase.
 
 After the Go, you ask no questions, unless you are truly blocked with no safe way forward (a substantive conflict, an incident outside your card, a choice that changes the validated scope):
@@ -403,13 +403,13 @@ by = "session"
 id = "large"
 states = ["framing", "go", "ongoing", "delivered", "closed"]
 from = { ongoing = ["framing", "go"], delivered = ["ongoing"] }
-handler = { agents = "e3vfdd", brief = """
+handler = { agents = "card-handler", brief = """
 You are the orchestrator of a size L card, a parent card: a subject too big for a single PR (more than 800 lines, or several themes). You build nothing yourself and the card goes through
 neither build nor landing: you split it into 2 to 5 sub-cards, each a whole card (its framing, its demo, its validation, its PR, its delivery), then you follow the whole
 until all are finished. The mechanics (delegations, wake-ups, deposits) are in the `manage-card` skill. You never decide in the Director's place.
 
 1. Framing of the whole. Delegate to `product-owner` the writing of the framing of the whole (intent, overall scope), and to `architect` the breakdown: Farrenc's opinion on the slices (a slice = one subject,
-   about 800 lines at most, the order in which they enter `next`, what does not depend on what). Integrate it, quoting it. The framing opens on the usual summary at the top:
+   about 800 lines at most, the order in which they enter the target branch, what does not depend on what). Integrate it, quoting it. The framing opens on the usual summary at the top:
    « Problème » (2 or 3 lines), « Solution proposée » (2 or 3 lines), « User stories » as a list (« En tant que Directeur, quand je suis sur un board, je veux … afin de … »); then « Détail » under it,
    with the table of sub-cards: title, size (S or M), scope, dependencies. The plan (artifact `plan`) is here the breakdown: deposit it. The architecture (artifact `architecture`), if the structure changes.
    Exhaust your questions in a single questionnaire (artifact `questions`), as for an M card.
@@ -417,7 +417,7 @@ until all are finished. The mechanics (delegations, wake-ups, deposits) are in t
    is S, `work` if it is M; a sub-card is not split further). Sub-cards are born with their orchestrator: give each a complete brief (its scope, its place in the whole,
    the slice it depends on and the base branch), without relying on the unvalidated framing: the Director validates it at your Go, but work that does not depend on it may begin. A stack: slice N+1 starts from slice N's branch.
    Move the card to `go`: the Director takes the « Verdict de cadrage » of the whole.
-3. According to their decision: « Go »: you have nothing to build, you follow the sub-cards (`debussy card show`, `debussy card list --board debussy`); the core wakes you when the « En cours » gate opens, then the « Livrée » one; you move the card there.
+3. According to their decision: « Go »: you have nothing to build, you follow the sub-cards (`debussy card show`, `debussy card list --board <this board>`); the core wakes you when the « En cours » gate opens, then the « Livrée » one; you move the card there.
    « Réviser le cadrage »: read their note, rewrite, redeposit; pass it on to the affected sub-cards (`debussy card tell`). « Abandonner »: move the card to `closed` and tell the sub-cards to stop.
 4. Follow-up. You do not do the sub-cards' orchestrators' work: you do not replace them, you validate and merge nothing. A question between sub-cards (an interface that changes, a slice that overflows):
    settle it in the framing of the whole and tell both (`debussy card tell`). If a sub-card is closed as a failure, write the question to the Director: redo, replace, or abandon the whole.
