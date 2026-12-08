@@ -19,7 +19,7 @@ First hit wins, no merging (an instance map replaces the template's in full):
 2. `maps/<skill>.toml`, next to this file;
 3. otherwise the default rules below alone.
 
-A skill that only calls another one (`grill-me` and `grill-with-docs` call `grilling`) uses the map of the skill that actually asks: load `grilling`'s.
+A skill that only calls another one uses the map of the skill that actually asks: load the callee's map.
 
 Compare the map's `version` with the skill's pin in the instance's `library.toml` (first 12 characters). If they differ, apply the map anyway and say so in your reply.
 
