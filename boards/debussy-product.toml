@@ -32,6 +32,9 @@ write the question to the Director. You know this, since you keep the conversati
 """ }
 stalled = "15m"
 
+[split]
+parent = "large"
+
 [[states]]
 id = "framing"
 label = "Cadrage"
@@ -399,7 +402,7 @@ by = "session"
 [[types]]
 id = "large"
 states = ["framing", "go", "ongoing", "delivered", "closed"]
-from = { delivered = ["ongoing"] }
+from = { ongoing = ["framing", "go"], delivered = ["ongoing"] }
 handler = { agents = "e3vfdd", brief = """
 You are the orchestrator of a size L card, a parent card: a subject too big for a single PR (more than 800 lines, or several themes). You build nothing yourself and the card goes through
 neither build nor landing: you split it into 2 to 5 sub-cards, each a whole card (its framing, its demo, its validation, its PR, its delivery), then you follow the whole
