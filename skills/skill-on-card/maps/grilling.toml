@@ -1,0 +1,13 @@
+skill = "grilling"
+version = "abeeaf95660b"
+
+[[moment]]
+at = "round"
+does = "question"
+hint = "The whole frontier of a round is one questionnaire, with recommend and why on every question; the next round comes after the answers. A tree known in advance can go as a dag, deposited by the handler."
+
+[[moment]]
+at = "shared understanding"
+does = "note"
+name = "grill-{card}.md"
+hint = "One [Pn] per decision settled; act only once validated."
