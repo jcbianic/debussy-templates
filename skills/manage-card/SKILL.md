@@ -31,7 +31,7 @@ A **gate** is the entry to a state: its conditions, held by the handler, the sub
 
 where `<who>` is `the handler`, `its sub-cards` or `the Director` (several holders: one per `; `). Under a gate held by the handler, the indented lines are the descriptions of the artifacts to deposit. Only the board says what it takes to enter a state: neither your brief nor you rewrite it, read the line.
 
-- **`held by the handler`**: the gate is yours. Deposit what the line names (the artifact type's description says what it must hold), or redeposit what the Director's answers made stale. Re-read `card show`; once the gate is `open`, move the card: `debussy card state --id <n> --to <state>`.
+- **`held by the handler`**: the gate is yours. Deposit what the line names (the artifact type's description says what it must hold), or redeposit what the Director's answers made stale. Re-read `card show`; once the gate is `open`, move the card: `debussy card state --id <n> --to <state>`. After each successful `card state`, apply the skill `manage-issue`.
 - **`held by the Director`**: a verdict or answers are awaited. End your run. The message announcing their decision tells you which gate it opens, or that it opens none. If the verdict is already in and is not green, their note and your brief say what comes next.
 - **`held by its sub-cards`**: end your run; the core wakes you when the last one finishes.
 - **Move refused** (exit 3): do not retry it as is. The refusal says what is missing: read it, then act on the gate. A state absent from the `gate` lines is not ahead of the card: its `from` does not allow it from here.
