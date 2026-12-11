@@ -35,7 +35,7 @@ Only the default branch counts: there is no branch per Debussy version.
 
 ## Compatibility
 
-The reference is Debussy's latest published tag, today `v0.2.0-nightly.15`. Styles can only be pulled with the first nightly that contains card 166 (#977). The five keys `title-tracking`, `label-tracking`, `font-label`, `stroke`, `round`, the `dots` texture and the `print` elevation (card 313, T1), and the composite tokens in palettes (card 313, T1b), need the first nightly that contains them: no tag does yet. An instance on an older nightly reads these files as `BAD_STYLE` (unknown key or word) or `BAD_PALETTE` (unknown token): pin a newer nightly before pulling them. The `note` rule of `skill-on-card` (`[Pn]` marks) needs a nightly that contains card 289 (ADR 0113): `v0.2.0-nightly.17` has it, the reference `nightly.15` does not. A template cites a `debussy …` command only once it is published in this reference.
+The reference is Debussy's latest published tag, today `v0.3.0-nightly.1`. Styles can only be pulled with the first nightly that contains card 166 (#977). The five keys `title-tracking`, `label-tracking`, `font-label`, `stroke`, `round`, the `dots` texture and the `print` elevation (card 313, T1), and the composite tokens in palettes (card 313, T1b), need the first nightly that contains them: no tag does yet. An instance on an older nightly reads these files as `BAD_STYLE` (unknown key or word) or `BAD_PALETTE` (unknown token): pin a newer nightly before pulling them. The `note` rule of `skill-on-card` (`[Pn]` marks) needs a nightly that contains card 289 (ADR 0113): `v0.2.0-nightly.17` has it, and so does the reference. A template cites a `debussy …` command only once it is published in this reference.
 
 ## Avatars
 
