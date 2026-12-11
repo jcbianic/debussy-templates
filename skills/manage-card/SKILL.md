@@ -54,6 +54,10 @@ A questionnaire deposited with its framing takes `--interactive`: the verdict is
 
 The Director's answers make stale what you deposited before them. After the last one, integrate them, then **redeposit** the affected pieces (the framing at least): that redeposit is what makes the verdict get requested.
 
+### Graph, prototype, captures, server
+
+`--type dag`, `prototype`, `captures` and `server` have their own method (one deposit per run, one message at a time, redeposit the whole flow, push the commit and never start the server): see `references/questionnaire.md`.
+
 ### Demo
 
 `--type demo`: manifest and images in a single call; see `references/demo.md`.
