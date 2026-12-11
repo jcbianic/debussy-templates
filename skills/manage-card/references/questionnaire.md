@@ -23,10 +23,8 @@ The Director reads each question later, without your session or the framing in f
 
 - `text` is the title: **one line**, **no number** at the start ("Q1.", "2)").
 - `context` is **always filled in**: 2 to 3 lines, about 250 characters. It says what is asked and what each option commits to.
-- **No undefined reference**: "Q1", "S1", "option B", "as before" are written only with what they stand for.
-- The title and the `context` must suffice on their own, with the collapsed `background` closed. `context` does not point to `background` ("see below"): `background` adds, it does not replace. If they do not suffice, fix them before depositing.
-- A cross-reference ("Q1", "S1", "slice 2") says what it stands for, in `text` and in `context`: the deposit does not see it, your re-reading holds it.
-- Length: `context` is 2 to 3 lines, about 250 characters; `background` is for what the Director opens only if they need it, and a simple question has none.
+- The title and the `context` suffice on their own, with the collapsed `background` closed. `context` does not point to `background` ("see below"): `background` adds, it does not replace, and a simple question has none. If they do not suffice, fix them before depositing.
+- **No undefined reference**: "Q1", "S1", "slice 2", "option B", "as before" are written only with what they stand for, in `text` and in `context`. The deposit does not see it: your re-reading holds it.
 
 The board may refine this rule in the `description` of the `questions` type (`debussy card show --id <n>`).
 
@@ -36,7 +34,7 @@ The answers reach you by a message. After the last one, integrate them into the 
 
 ## The graph (artifact `dag`)
 
-For a complex request: decisions that chain (the choice of one changes what is asked next) or a touched Product structure. A simple request keeps the flat questionnaire. You alone write the graph; a delegate supplies content and deposits nothing.
+For a complex request: decisions that chain (the choice of one changes what is asked next) or a touched Product structure. A simple request keeps the flat questionnaire. You alone write and deposit the graph: a delegate hands its content back to you and deposits nothing.
 
 A TOML file: `[[nodes]]` (the boxes), each with its `[[nodes.questions]]` in the format above. Deposit it: `debussy card artifact --id <n> --type dag --file ${TMPDIR:-/tmp}/card-<n>/dag-<n>.toml`.
 
@@ -77,7 +75,7 @@ options = [
 - **Limits**: at most 16 boxes, at most 6 questions per box, at most 3 needs per box (requested, not checked). Question ids are unique across the whole file. No cycle.
 - **`after`**: allowed only between questions of the same box; the question is asked only if the named option is chosen.
 - **The Director sends one whole box at a time**; each submission wakes you with a message: the box, its answers, what it unblocks. A note alone counts as an answer; if you read a refusal in it, reopen the box yourself. Sending a box back reopens nothing else: reopen whatever no longer holds.
-- **Redeposit**: you redeposit the whole file, **once per run**: fill in the dotted boxes the answer unblocked, and do not touch the other boxes without a reason. To change an already handled box, write `reopen = true` on the box, or `dropped = ["id"]` to remove a question; without this the deposit is refused. A handled box stays handled when one of its needs is reopened: it is up to you to reopen whatever no longer holds.
+- **Redeposit**: when a box comes back, first re-read the card's state and the current file (`debussy card artifact --id <n> --type dag --show`), then redeposit the whole file, **once per run**: fill in the dotted boxes the answer unblocked, and do not touch the other boxes without a reason. To change an already handled box, write `reopen = true` on the box, or `dropped = ["id"]` to remove a question; without this the deposit is refused. A handled box stays handled when one of its needs is reopened: it is up to you to reopen whatever no longer holds.
 - **Verdict**: it is requested only when all boxes are handled and the framing has been redeposited after the last submission.
 - **Read back**: `debussy card artifact --id <n> --type dag --show`.
 

@@ -9,7 +9,7 @@ The CLI is the source of truth: for an option, `debussy instance <command> --hel
 
 ## The files
 
-- **`debussy.toml`**: the instance's definition, table `[instance]` (and the optional `[shortcuts]` and `[extensions.<name>]` tables). `debussy instance show` reads it and says which fields it holds. A refusal says where the file is wrong: fix that place. Do not guess what the Director has not said.
+- **`debussy.toml`**: the instance's definition, table `[instance]` (and the optional `[shortcuts]` and `[extensions.<name>]` tables). `debussy instance show` reads it and says which fields it holds. **Never change its `id`**: it names the instance's state folder, and a new `id` would orphan the existing state. Whether the instance runs in dev (Debussy from a checkout) or in production is not in the file: it is the machine's choice, kept in its registry, and only the Director changes it. A refusal says where the file is wrong: fix that place. Do not guess what the Director has not said.
 - **`pyproject.toml`**: pins the version of Debussy the instance runs. Do not touch it: updating Debussy is the Director's act.
 - **The runtime** (the instance's state: the ledger, the sessions' journals) lives outside the repository. Never touch it: it changes only through the `debussy` command.
 - **`README.md`** (what the instance is, for a human; `debussy init` wrote a starter to complete) and **`CLAUDE.md`** (for the sessions that will work in it): write them if they are missing.
