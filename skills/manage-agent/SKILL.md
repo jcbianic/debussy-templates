@@ -36,6 +36,14 @@ For a model, look at `agents/` in this repository. Fields at the top of the file
 
 If a command does not appear in `debussy agent --help`, it does not exist: do not invent it.
 
+## Discussing an agent
+
+When the Director discusses an agent with you (what it does well or badly, what to change in it), change nothing: neither `agents/<a>.toml` nor any other file of the repository. The card of the agent that opens the thread is the one of its birth: read the agent again (`debussy agent show --id <a>`) before you conclude.
+
+An evolution decided with the Director becomes a card of the instance's own board (the self board), asked with `debussy card request --from agent:<a> "…"` and worded with the diff wanted for `agents/<a>.toml`; it is carried out later, by someone else. Your brief says which board that is.
+
+When the instance has no self board (no `boards/<id>.toml` says `self = true`), the evolution cannot become a card yet: state the diff wanted for `agents/<a>.toml` to the Director.
+
 ## Merge
 
 `debussy agent merge --id <a> --into <b>` without `--yes` shows the plan and stops: read it. With `--yes`, it is final (`<a>`'s file is deleted) and it is the Director's act: a session is refused.

@@ -64,6 +64,28 @@ Signs a workflow can be tightened (signals to raise, not to fix unasked):
 - an artifact or decision that no gate uses and that nobody reads;
 - a state that appears in no column.
 
+## Asked for a card type
+
+The Director asks for a card type for a board; your brief gives the type id, its label, the file (`boards/<b>.toml`), what they want and the grammar.
+
+1. Add a `[[types]]` entry at the **end** of the file, with the id you were given. The first type stays the one a card that names none takes: never move it.
+2. If the type's path needs a state the board does not have, **ask the Director before adding it**.
+3. `debussy board check --file boards/<b>.toml`; fix until it passes (an error names its place).
+4. Commit that file alone, on the current branch.
+5. Debussy adopts it at its next pass. Answer in a few lines: the type's path, and what a card of this type carries.
+
+Touch no other file.
+
+## The board's file no longer reads
+
+A board whose active definition no longer follows the grammar is stuck: its cards wait for it to be repaired. Your brief gives the problem and the file (`boards/<b>.toml`).
+
+1. Read the file and tell the Director, in a few lines, what no longer reads and what you propose to change.
+2. Once they agree, fix the file and run `debussy board check --file boards/<b>.toml` until it passes.
+3. Commit that file alone, on the current branch.
+
+Touch no other file. Debussy adopts the file at its next pass, as soon as it reads.
+
 ## Rules
 
 - A narrow gesture (`set`, `recruit`, `type`) before a whole edit.

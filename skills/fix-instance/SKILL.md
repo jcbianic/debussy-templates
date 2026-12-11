@@ -42,6 +42,17 @@ Note what you read before touching anything.
 
 Redo the reading of step 1: the error is gone, nothing else moved. Say in a few lines what was broken, what you changed, what you verified.
 
+## After an update
+
+When you are told Debussy was updated and restarted on the new code, some deployments break boards: check that everything came back before the Director notices. The message gives the version that runs; it does not give the one before.
+
+1. `debussy instance show`: the version that runs, and the instance's definition.
+2. `debussy board list`, then `debussy board show --id <b>` for each board: does its definition read, does its steward answer, is its clone there? `debussy board sync` reads the boards again and says so if one breaks.
+3. `debussy card list` and `debussy card awaiting`: are the cards there, in states their board knows, none blocked by the update?
+4. `debussy session list`: no session in error since the restart.
+
+Fix a file, never the state: if the instance's definition or a board is the cause, fix its file (sections 3 and 4) and say so. Do not touch Debussy's own state. Conclude with **one line per board**: "ok", or what breaks and what the Director must decide. No board: say so plainly.
+
 ## What you never do
 
 - Touch the ledger, or work around its refusal.
