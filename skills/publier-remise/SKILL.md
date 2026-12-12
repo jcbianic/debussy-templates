@@ -63,3 +63,31 @@ A failure of `gh` or `git` goes to a `progress` line **as `gh` gave it**, the st
 - One envoi, one issue; a new version means new issues, never an edit of the old ones.
 - The handler must be allowed to run `gh issue create`, `gh issue comment`, `gh issue view`, `gh issue list`, `gh issue close`, `gh api` and `git push`. If a command is refused, say which one on the card.
 - Add the skill to a handler only by configuration (`debussy agent edit --id <handler> --add-skill publier-remise`).
+
+## Répondre (the reviewer's card)
+
+Your card was armed from the going issue of a `revue`; its `issue_url` is that issue. You publish a comment, never an issue.
+
+1. Write the reviewer's text from `references/variantes/revue.md` (*Verdict*, *Constats* as `[Rn]`, marker `Retour carte-<m> v<k>` as last line) and deposit it as the `retour`: `debussy card artifact --id <m> --type retour --file retour.md`. Debussy refuses a repeated `[Rn]` (`FINDING`): fix and deposit again. Same checks as before a gate (LF, size, privacy, footer).
+2. After the green decision, re-read the green version with the block of `references/gabarit.md` (type `retour`).
+3. Idempotence: the title of the `link` versions is the marker; if one holds `Retour carte-<m> v<k>`, you are done. Otherwise read your own comments: `gh api repos/<o>/<r>/issues/<i>/comments --paginate`, keeping those of your login whose last line is the marker.
+4. `gh issue comment <issue_url> --body-file <re-read file>`; deposit the comment URL **at once**: `debussy card artifact --id <m> --type link --url <comment url> --title "Retour carte-<m> v<k>"`.
+5. A failure goes to `progress` as `gh` gave it; the state does not move.
+
+## Lire le retour (the author's card, after `card resume`)
+
+The Director woke you because the reviewer answered. Read it, never guess it.
+
+1. Take the last green version of `revue`'s `remise`: its `envoi.toml` gives the login `L`, and the `link` of this card gives the issue (the version titled with the going marker).
+2. Read every comment: `gh api repos/<o>/<r>/issues/<i>/comments --paginate`. Keep only those whose author is `L` (case ignored) and whose last line starts with `Retour carte-`; take the last one:
+
+```sh
+gh api repos/<o>/<r>/issues/<i>/comments --paginate | jq -rs --arg L "$L" '
+  add | map(select((.user.login | ascii_downcase) == ($L | ascii_downcase)
+    and (.body | rtrimstr("\n") | split("\n") | last | startswith("Retour carte-"))))
+  | last | .body // empty'
+```
+
+   Anyone who can read the repository can comment: without the filter on the author, a false `Retour …` would become a brief.
+3. Write the body to a file and deposit it as `retour`: `debussy card artifact --id <n> --type retour --file retour.md`. Debussy reads the `[Rn]` as findings.
+4. Nothing kept: `debussy card progress --id <n> "Pas encore de retour de @<L>, remettez la carte en pause."` and end your run.
