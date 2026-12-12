@@ -1,0 +1,233 @@
+# An example board for handing work over between instances that share only a GitHub repository (skill `publier-remise`).
+# One board, three generic card types. In a chain of instances each link uses the types it needs:
+#   - `remettre`: a link that hands work to the next (framing, work, to-send, sent). The `remise` is published as issues.
+#   - `faire-relire`: a link that asks a review, waits (pause) and reads the answer (to-send, in-review, reviewed), or goes back to work.
+#   - `relire`: the reviewer's link, armed from the going issue (to-answer, answered); its verdict is a comment on that issue.
+# A card armed from a received issue may itself hand over: the skill does not know where it sits in the chain.
+#
+# Receiving is a configuration of the receiving board, one group of issues per board (`--assignee` explicit when two boards
+# of one instance read the same repository, `@me` only if there is one):
+#   debussy board group --id <board> --repository <repository id> --assignee <login>
+# The skill reaches a handler only by configuration:
+#   debussy agent edit --id <handler> --add-skill publier-remise
+# `board check --file boards/remise.toml` needs the `card-handler` agent pulled. Replace the repository and logins in the briefs.
+[board]
+name = "Remise"
+description = "Hand validated work to another instance through GitHub issues, and read a review's answer."
+icon = "rocket"
+color = "blue"
+steward = { agents = "board-steward", brief = """
+You are the steward of this board. You watch its cards (`debussy card list --board remise`): those waiting for a decision from the
+Director, those whose handler is no longer running, those that are not moving. You report to the Director in a few lines.
+""" }
+
+# A card put in pause waits for a review for days: it is not relaunched while it waits.
+[watch]
+steward = { agents = "board-steward", brief = """
+You watch the cards of this board that have stopped without a word. Re-read the card (`debussy card show`) before saying anything,
+and leave alone a card that is in pause: it waits for a review on purpose.
+""" }
+stalled = "15m"
+
+[[states]]
+id = "framing"
+label = "Cadrage"
+
+[[states]]
+id = "work"
+label = "Travail"
+from = ["framing", "in-review"]
+when = { decision = "framing" }
+
+[[states]]
+id = "to-send"
+label = "À envoyer"
+from = ["work"]
+when = { artifact = "remise" }
+
+[[states]]
+id = "sent"
+label = "Envoyée"
+from = ["to-send"]
+end = "success"
+when = { decision = "envoi" }
+
+[[states]]
+id = "in-review"
+label = "En relecture"
+from = ["to-send"]
+when = { decision = "envoi" }
+
+[[states]]
+id = "reviewed"
+label = "Relue"
+from = ["in-review"]
+end = "success"
+when = [{ artifact = "retour" }, { decision = "retour" }]
+
+[[states]]
+id = "to-answer"
+label = "À répondre"
+from = ["work"]
+when = { artifact = "retour" }
+
+[[states]]
+id = "answered"
+label = "Répondue"
+from = ["to-answer"]
+end = "success"
+when = { decision = "envoi" }
+
+[[states]]
+id = "closed"
+label = "Fermée"
+from = ["framing", "work", "to-send", "in-review", "to-answer"]
+end = "failure"
+fold = true
+
+# The brief says three things and nothing more: variant, repository, login(s). One version may fan out, one line per envoi:
+#   Load the skill publier-remise.
+#   Variant specification; repository `<owner>/<name>`; receiver `<login-1>`.
+#   Variant contrat; repository `<owner>/<other-name>`; receiver `<login-2>`.
+[[types]]
+id = "remettre"
+label = "Remettre"
+states = ["framing", "work", "to-send", "sent", "closed"]
+handler = { agents = "card-handler", brief = """
+Load the skill publier-remise. Variant: livraison; repository `<owner>/<name>`; receiver `<login>`.
+""" }
+
+[[types.artifacts]]
+id = "framing"
+label = "Le cadrage"
+
+[[types.artifacts]]
+id = "remise"
+label = "La remise"
+form = "file"
+handoff = true
+
+[[types.artifacts]]
+id = "link"
+label = "Les issues publiées"
+form = "link"
+optional = true
+
+[[types.decisions]]
+id = "framing"
+label = "Verdict de cadrage"
+on = ["framing"]
+options = [
+  { id = "go", label = "Go", green = true },
+  { id = "drop", label = "Abandonner", note = true },
+]
+
+[[types.decisions]]
+id = "envoi"
+label = "Envoyer la remise"
+on = ["remise"]
+options = [
+  { id = "envoi", label = "Envoyer", green = true },
+  { id = "revise", label = "Réviser", note = true },
+  { id = "drop", label = "Abandonner", note = true },
+]
+
+[[types]]
+id = "faire-relire"
+label = "Faire relire"
+states = ["framing", "work", "to-send", "in-review", "reviewed", "closed"]
+handler = { agents = "card-handler", brief = """
+Load the skill publier-remise. Variant: revue; repository `<owner>/<name>`; reviewer `<login>`.
+""" }
+
+[[types.artifacts]]
+id = "framing"
+label = "Le cadrage"
+
+[[types.artifacts]]
+id = "remise"
+label = "La demande de relecture"
+form = "file"
+handoff = true
+
+[[types.artifacts]]
+id = "link"
+label = "Les issues publiées"
+form = "link"
+optional = true
+
+[[types.artifacts]]
+id = "retour"
+label = "Le retour du relecteur"
+form = "file"
+findings = true
+
+[[types.decisions]]
+id = "framing"
+label = "Verdict de cadrage"
+on = ["framing"]
+options = [
+  { id = "go", label = "Go", green = true },
+  { id = "drop", label = "Abandonner", note = true },
+]
+
+[[types.decisions]]
+id = "envoi"
+label = "Envoyer à relire"
+on = ["remise"]
+options = [
+  { id = "envoi", label = "Envoyer", green = true },
+  { id = "revise", label = "Réviser", note = true },
+  { id = "drop", label = "Abandonner", note = true },
+]
+
+[[types.decisions]]
+id = "retour"
+label = "Suite du retour"
+on = ["retour"]
+options = [
+  { id = "ok", label = "Retour pris en compte", green = true },
+  { id = "fix", label = "Corriger", note = true },
+]
+
+[[types]]
+id = "relire"
+label = "Relire"
+states = ["framing", "work", "to-answer", "answered", "closed"]
+handler = { agents = "card-handler", brief = """
+Load the skill publier-remise (part Répondre). Repository `<owner>/<name>`.
+""" }
+
+[[types.artifacts]]
+id = "framing"
+label = "Le cadrage"
+
+[[types.artifacts]]
+id = "retour"
+label = "Le retour"
+form = "file"
+findings = true
+
+[[types.artifacts]]
+id = "link"
+label = "Le commentaire publié"
+form = "link"
+optional = true
+
+[[types.decisions]]
+id = "framing"
+label = "Verdict de cadrage"
+on = ["framing"]
+options = [
+  { id = "go", label = "Go", green = true },
+  { id = "drop", label = "Abandonner", note = true },
+]
+
+[[types.decisions]]
+id = "envoi"
+label = "Envoyer le retour"
+on = ["retour"]
+options = [
+  { id = "envoi", label = "Envoyer", green = true },
+  { id = "revise", label = "Réviser", note = true },
+]
