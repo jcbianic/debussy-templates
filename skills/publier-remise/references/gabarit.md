@@ -54,8 +54,8 @@ Each one refuses with a readable message, written on the card; nothing is deposi
 | Size | `wc -m < <file>` at most 65536 (UTF-8; run with `LC_ALL=en_US.UTF-8`) |
 | Privacy | `! grep -nE '/Users/\|/home/\|localhost' <files>` |
 | Footer | `tail -n 1 <file>` equals the marker of its envoi |
-| Unique couple | no `(depot, login)` twice in `envoi.toml` |
-| Chain | an `issue_url` in the card means every body opens on `Suite de <it>` |
+| Unique couple | `awk '/^\[\[envoi\]\]/{n++} /^depot/{d[n]=$3} /^login/{l[n]=$3} END{for(i in d) print d[i], l[i]}' envoi.toml \| sort \| uniq -d` prints nothing |
+| Chain | the card has an `issue_url` (`debussy card show --id <n> --json \| jq -r .card.issue_url`): every body's first line is `Suite de <owner>/<name>#<i>`, checked with `head -n 1 <file>` |
 | Frozen links | `git cat-file -e <sha>:<path>` for every `blob/<sha>/<path>` link |
 | Rights | `gh api repos/<o>/<r> --jq .permissions`: triage, or push when files are committed; and `gh api repos/<o>/<r>/assignees/<login>` answers 204 |
 
@@ -70,10 +70,12 @@ Published text is the copy Debussy keeps, never the working folder. One block, c
 V=<green version>
 OUT="${TMPDIR:-/tmp}/card-<n>/publish-v$V"; mkdir -p "$OUT"
 debussy card artifact --id <n> --type remise --show --version "$V" --json |
-  jq -r '.files[] | @base64' | while read -r f; do
-    name=$(printf %s "$f" | base64 -d | jq -r .name)
-    printf %s "$f" | base64 -d | jq -j .text > "$OUT/$name"
+  jq -c '.files[]' | while IFS= read -r f; do
+    name=$(jq -r .name <<<"$f")
+    jq -j .text <<<"$f" > "$OUT/$name"
   done
 ```
 
 Then `cmp` each file against the one the Director read.
+
+Debussy returns the text as deposited, final LF included (checked: a card's file re-read with this block is identical under `cmp`). GitHub may strip the final LF of an issue body: compare a published body with the file after removing one trailing LF from the file.
