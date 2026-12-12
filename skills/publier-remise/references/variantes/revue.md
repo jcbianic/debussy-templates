@@ -9,7 +9,7 @@ Sections added to the base template:
 - `## À relire`: what to review, as frozen links (`blob/<sha>/…`) or a pull request at one commit (`<url>/commits/<sha>`).
 - `## Questions au relecteur`: what the author expects.
 
-Nothing is committed: no branch `remise/*` for this variant. One `[[envoi]]`, one login, the reviewer.
+Nothing is committed: no branch `remise/*` for this variant, so no push and no clone needed. One `[[envoi]]`, one login, the reviewer.
 
 After the publication, the skill asks the Director for a pause (see SKILL.md): the card waits for the `retour`.
 

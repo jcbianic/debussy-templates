@@ -46,18 +46,43 @@ A published text holds no instance name, no local path (`/Users/`, `/home/`, `/t
 
 ## Checks before the gate
 
-Each one refuses with a readable message, written on the card; nothing is deposited.
+Each one refuses with a readable message, written on the card; nothing is deposited. The commands are in a code block, not a table: copy them as they are. `F` is the list of body files (`issue-*.md`, or `retour.md`), `E` is `envoi.toml`.
 
-| Check | Command |
-|---|---|
-| LF only | `! grep -l $'\r' <files>` |
-| Size | `wc -m < <file>` at most 65536 (UTF-8; run with `LC_ALL=en_US.UTF-8`) |
-| Privacy | `! grep -nE '/Users/\|/home/\|localhost' <files>` |
-| Footer | `tail -n 1 <file>` equals the marker of its envoi |
-| Unique couple | `awk '/^\[\[envoi\]\]/{n++} /^depot/{d[n]=$3} /^login/{l[n]=$3} END{for(i in d) print d[i], l[i]}' envoi.toml \| sort \| uniq -d` prints nothing |
-| Chain | the card has an `issue_url` (`debussy card show --id <n> --json \| jq -r .card.issue_url`): every body's first line is `Suite de <owner>/<name>#<i>`, checked with `head -n 1 <file>` |
-| Frozen links | `git cat-file -e <sha>:<path>` for every `blob/<sha>/<path>` link |
-| Rights | `gh api repos/<o>/<r> --jq .permissions`: triage, or push when files are committed; and `gh api repos/<o>/<r>/assignees/<login>` answers 204 |
+```sh
+# LF only: prints the files that hold a CR; must print nothing
+grep -l $'\r' $F
+
+# Size: at most 65536 characters each (UTF-8)
+for f in $F; do [ "$(LC_ALL=en_US.UTF-8 wc -m < "$f")" -le 65536 ] || echo "too long: $f"; done
+
+# Privacy: must print nothing. The instance name and the console port come from the instance.
+NAME=$(debussy instance show --json | jq -r '.instance.name, .instance.id' | sort -u | paste -sd'|' -)
+PORT=$(debussy instance show --json | jq -r '.instance.ports.console')
+grep -nEi "/Users/|/home/|/tmp/|localhost|127\.0\.0\.1|0\.0\.0\.0|:$PORT\b|$NAME" $F
+
+# Footer: the last line of each body is the marker of its envoi
+tail -n 1 <file>
+
+# Unique couple (depot, login): must print nothing
+awk '/^\[\[envoi\]\]/{n++} /^depot/{d[n]=$3} /^login/{l[n]=$3} END{for(i in d) print d[i], l[i]}' $E | sort | uniq -d
+
+# Chain: when the card has an issue_url, the first line of each body is `Suite de <owner>/<name>#<i>`
+debussy card show --id <n> --json | jq -r .card.issue_url
+head -n 1 <file>
+
+# Frozen links of files committed by this card: they exist on the branch (see "Frozen links" below)
+git -C <clone> cat-file -e <sha>:<path>
+
+# Rights
+gh api repos/<o>/<r> --jq .permissions        # triage, or push when files are committed
+gh api repos/<o>/<r>/assignees/<login>        # answers 204
+```
+
+The same Privacy command checks a reviewer's `retour.md`.
+
+**Frozen links.** Two kinds of `blob/<sha>/…` link:
+- A file this card commits: the link points to its own branch in the target repository, and `git cat-file -e` proves it.
+- A file received from upstream: cite the upstream's frozen link as it came (in the received issue), do not commit the file again and do not run `cat-file` on it: that sha may not be fetched here, or may belong to another repository. Check such a link only for its form (`blob/<sha>/`).
 
 Without triage the assignee is dropped without any error: this is why the rights are read first.
 
@@ -68,8 +93,9 @@ Published text is the copy Debussy keeps, never the working folder. One block, c
 ```sh
 # BLOCK_RELIRE: do not paraphrase
 V=<green version>
+TYPE=<artifact type>   # remise, or retour for a reviewer
 OUT="${TMPDIR:-/tmp}/card-<n>/publish-v$V"; mkdir -p "$OUT"
-debussy card artifact --id <n> --type remise --show --version "$V" --json |
+debussy card artifact --id <n> --type "$TYPE" --show --version "$V" --json |
   jq -c '.files[]' | while IFS= read -r f; do
     name=$(jq -r .name <<<"$f")
     jq -j .text <<<"$f" > "$OUT/$name"

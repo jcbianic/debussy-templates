@@ -85,6 +85,10 @@ from = ["framing", "work", "to-send", "in-review", "to-answer"]
 end = "failure"
 fold = true
 
+# The brief says three things and nothing more: variant, repository, login(s). One version may fan out, one line per envoi:
+#   Load the skill publier-remise.
+#   Variant specification; repository `<owner>/<name>`; receiver `<login-1>`.
+#   Variant contrat; repository `<owner>/<other-name>`; receiver `<login-2>`.
 [[types]]
 id = "remettre"
 label = "Remettre"
