@@ -1,6 +1,6 @@
-**What it is**: a questionnaire whose questions chain. Use it only for a complex request; a simple one keeps the flat questionnaire (`questions.md`).
-
 # The graph (artifact `dag`)
+
+**What it is**: a questionnaire whose questions chain. Use it only for a complex request; a simple one keeps the flat questionnaire (`questions.md`).
 
 For a complex request: decisions that chain (the choice of one changes what is asked next) or a touched Product structure. A simple request keeps the flat questionnaire. You alone write and deposit the graph: a delegate hands its content back to you and deposits nothing.
 
