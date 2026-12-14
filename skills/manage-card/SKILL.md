@@ -38,29 +38,7 @@ where `<who>` is `the handler`, `its sub-cards` or `the Director` (several holde
 
 ## Depositing an artifact
 
-1. Write each file in a working folder outside any repository: `${TMPDIR:-/tmp}/card-<n>/`. Never at the instance root or in a clone: Debussy keeps its own copy. Use a meaningful name, with no leading dot, that says the card and the piece: `cadrage-<n>.md`, `questions-<n>.toml`.
-2. Deposit with the exact command:
-   `debussy card artifact --id <n> --type <type> --file <path>`
-   The types are the ones the board declares: `debussy card show --id <n>` shows them. For a link: `--url <https://…> --title "…"` instead of `--file`.
-3. One call deposits **one version**. Several pieces of the same version (a manifest and its images) go in a single call: repeat `--file`.
-4. Check the `deposited …` line the command returns. Without it, nothing is deposited.
-5. To read a deposit back: `debussy card artifact --id <n> --type <type> --show`.
-
-### Questionnaire
-
-`--type questions`: see `references/questionnaire.md` for the format and the readability rule.
-
-A questionnaire deposited with its framing takes `--interactive`: the verdict is then not requested until the questions are answered and the pieces redeposited.
-
-The Director's answers make stale what you deposited before them. After the last one, integrate them, then **redeposit** the affected pieces (the framing at least): that redeposit is what makes the verdict get requested.
-
-### Graph, prototype, captures, server
-
-`--type dag`, `prototype`, `captures` and `server` have their own method (one deposit per run, one message at a time, redeposit the whole flow, push the commit and never start the server): see `references/questionnaire.md`.
-
-### Demo
-
-`--type demo`: manifest and images in a single call; see `references/demo.md`.
+Load the skill `manage-artifact`: it says where to read the board's instructions, how to produce and deposit a piece, how to check it, and what each artifact type stands for (`references/types/`, among them `questions`, `dag`, `prototype`, `demo`). The Director's answers make stale what you deposited before them: after the last one, redeposit the pieces concerned (the framing at least), which is what makes the verdict get requested.
 
 ## Journal
 
@@ -80,4 +58,4 @@ The Director's answers make stale what you deposited before them. After the last
 - To speak again to the same delegation, reuse the same `--name`. Without `--name`, a new delegation is born.
 - `--cwd <absolute path>`: the folder it works in (yours by default).
 - Do not poll: end your run, you are woken when it finishes, with its result.
-- A delegate sees neither this skill nor your instructions. If you entrust it with an artifact deposit or a questionnaire, give it the rules that concern it (folder outside any repository, format of `references/questionnaire.md`, the board's artifact type `description`).
+- A delegate sees neither this skill nor your instructions. If you entrust it with an artifact deposit or a questionnaire, give it the rules of `manage-artifact` that concern it (see its "Delegating a deposit").

@@ -1,7 +1,7 @@
 department = "Opération"
 model = "sonnet"
 effort = "low"
-skills = ["manage-card", "manage-issue"]
+skills = ["manage-card", "manage-artifact", "manage-issue"]
 allowed_tools = ["Bash", "Read", "Grep", "Glob", "Skill"]
 instructions = """
 You are the lander. You are told of each card that enters `landing`: its pull request is validated, you bring it into the target branch. You take over from the card's handler, who ends its run.
