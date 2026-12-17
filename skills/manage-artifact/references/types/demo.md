@@ -1,4 +1,8 @@
-# Demo manifest (artifact `demo`)
+# Demo (artifact `demo`, form `captures`)
+
+**What it is**: before and after screenshots of the running console, so the Director judges on the screen, not on text. **Who, when**: the handler, when the build is finished, before `validation`. **Not for**: a change with no screen (proof then goes in text to the journal), figures (journal), a diagram (`architecture`).
+
+Open every image before depositing: it must show the delivered change (the PR's screen, not the prototype), or redo it.
 
 Deposit the demo **in a single call**, the manifest and all the images together:
 

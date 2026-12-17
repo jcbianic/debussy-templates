@@ -67,7 +67,8 @@ A style carries no CSS, but the grammar now says every trait of the styles the c
 
 ## Skills and boards
 
-- `skills/manage-card/`: a skill (`SKILL.md` and `references/`) on the mechanics of the `debussy card` CLI.
+- `skills/manage-card/`: a skill on the mechanics of the `debussy card` CLI (wake-up, gates, journal, delegation); for deposits it points to `manage-artifact`.
+- `skills/manage-artifact/`: a skill on producing, depositing and checking an artifact with `debussy card artifact`: where to read the board's instructions, the working folder, the deposit options, the check, and one reference per artifact type in `references/types/` (`framing`, `questions`, `dag`, `prototype`, `plan`, `architecture`, `triage`, `demo`, `pr`, server, `free:<word>`). The board's own instructions win over the references.
 - `skills/manage-board/`: a skill on configuring a board (states, team, appearance, card types, steward) with `debussy board`: read, validate (`board check`), then edit; also how to adapt an existing workflow.
 - `skills/manage-agent/`: a skill on agents with `debussy agent` (`list`, `show`, `create`, `merge`) and the format of `agents/<word>.toml`.
 - `skills/fix-instance/`: a skill for putting an instance back in order (unreadable agents, invalid board, missing skills, change not picked up): read, diagnose, repair with the narrowest gesture, verify; the ledger is out of scope.

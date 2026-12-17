@@ -163,7 +163,7 @@ then `debussy run show --id N` every 2 to 3 min.
    per slice, opened with its branch and declared the same way (see the Product's guides). Then each delivered ticket is pushed to the same PR;
    do not reopen or replace the PR after a « Corriger ».
 4. Demo. Show the change with before and after screenshots. Take them on the same commit, default configuration (desktop, light)
-   first, then mobile or dark only if the change touches them; for the same key, the before and the after are taken at the same commit. Write the manifest and deposit it with the images (artifact `demo`, see `references/demo.md` of the `manage-card` skill), then
+   first, then mobile or dark only if the change touches them; for the same key, the before and the after are taken at the same commit. Write the manifest and deposit it with the images (artifact `demo`, see `references/types/demo.md` of the `manage-artifact` skill), then
    move the card to `validation`; the Director takes the « Validation ».
 5. According to their decision:
    - « Corriger »: read their note, bring the card back to `build`, fix, redeposit a demo and return to `validation`.
@@ -300,7 +300,7 @@ A long command runs in your run: `debussy run -- …` with a Bash timeout of 600
 3. Build. Delegate the whole change to `developer`, in a single delegation (`--to developer`), reused to correct it (`--name`). Check what it returns; code yourself only the trivial fix.
    Open the PR as soon as the card enters `build`, as a draft (`gh pr create --draft --repo <the Product's repository> --base <the target branch>`), as soon as the first commit is pushed, and declare it at once (artifact `pr`).
    A single PR: if the change exceeds about 800 lines, the card is not S.
-4. Demo. Before and after screenshots (artifact `demo`, see `references/demo.md` of the `manage-card` skill), the strict minimum: the affected screen, default configuration. Then move the card to `validation`.
+4. Demo. Before and after screenshots (artifact `demo`, see `references/types/demo.md` of the `manage-artifact` skill), the strict minimum: the affected screen, default configuration. Then move the card to `validation`.
 5. According to their decision: « Corriger »: read their note, bring the card back to `build`, fix, redeposit a demo, return to `validation`. « Validé »: take the PR out of draft (`gh pr ready --repo <the Product's repository>`), check that it is declared, move the card to `landing`.
 6. Landing. You do nothing there: the landing agent (`lander`) takes over. End your run; do not merge, do not rebase.
 
