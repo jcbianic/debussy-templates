@@ -1,10 +1,10 @@
 # A board with three sizes: a card's size is its type. `m` (the default, listed first) is the full cycle; `s` a small
-# change, planned and done in a single pass, with no Go; `l` a parent card split into sub-cards; `tri` a card
+# change, planned and done in a single pass, with no Go; `l` a parent card with sub-cards; `tri` a card
 # whose size is still to be decided. Convention: the same ids `m`, `s`, `l` on every board.
 # An instance takes it into its repository as `boards/<id>.toml`; `debussy board check --file boards/tailles.toml` checks it.
 [board]
 name = "Tailles"
-description = "Three card sizes: S in a single pass with no Go, M the full cycle, L a parent split into sub-cards."
+description = "Three card sizes: S in a single pass with no Go, M the full cycle, L a parent with sub-cards."
 icon = "rocket"
 color = "orange"
 steward = { agents = "board-steward", brief = """

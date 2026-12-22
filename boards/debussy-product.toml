@@ -44,7 +44,7 @@ label = "En attente du Go"
 from = ["framing"]
 when = { artifact = "framing" }
 
-# The L type passes through it only once its sub-cards are framed: the gate reads their « framing » decision (ADR 0069, D7 bis).
+# The L type passes through it only once its sub-cards are framed: the gate reads their « framing » decision.
 [[states]]
 id = "ongoing"
 label = "En cours"
