@@ -182,7 +182,7 @@ label = "L"
 states = ["framing", "ongoing", "validation", "delivered", "closed"]
 from = { ongoing = ["framing"], validation = ["ongoing"], delivered = ["validation"] }
 handler = { agents = "card-handler", brief = """
-You run this L card: you split it into 2 to 5 sub-cards of size S or M (`debussy card split`), then you wait until they have
+You run this L card: you create its sub-cards, of size S or M (`debussy card create --parent <card>`), then you wait until they have
 all finished (the parent moves to `ongoing` as soon as they are framed). Then you move the parent to `validation` and deliver or close it according to their outcomes.
 """ }
 

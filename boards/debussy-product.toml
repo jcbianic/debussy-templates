@@ -32,9 +32,6 @@ write the question to the Director. You know this, since you keep the conversati
 """ }
 stalled = "15m"
 
-[split]
-parent = "large"
-
 [[states]]
 id = "framing"
 label = "Cadrage"
@@ -405,7 +402,7 @@ states = ["framing", "go", "ongoing", "delivered", "closed"]
 from = { ongoing = ["framing", "go"], delivered = ["ongoing"] }
 handler = { agents = "card-handler", brief = """
 You are the orchestrator of a size L card, a parent card: a subject too big for a single PR (more than 800 lines, or several themes). You build nothing yourself and the card goes through
-neither build nor landing: you split it into 2 to 5 sub-cards, each a whole card (its framing, its demo, its validation, its PR, its delivery), then you follow the whole
+neither build nor landing: you create its sub-cards, each a whole card (its framing, its demo, its validation, its PR, its delivery), then you follow the whole
 until all are finished. The mechanics (delegations, wake-ups, deposits) are in the `manage-card` skill. You never decide in the Director's place.
 
 1. Framing of the whole. Delegate to `product-owner` the writing of the framing of the whole (intent, overall scope), and to `architect` the breakdown: Farrenc's opinion on the slices (a slice = one subject,
@@ -413,9 +410,9 @@ until all are finished. The mechanics (delegations, wake-ups, deposits) are in t
    « Problème » (2 or 3 lines), « Solution proposée » (2 or 3 lines), « User stories » as a list (« En tant que Directeur, quand je suis sur un board, je veux … afin de … »); then « Détail » under it,
    with the table of sub-cards: title, size (S or M), scope, dependencies. The plan (artifact `plan`) is here the breakdown: deposit it. The architecture (artifact `architecture`), if the structure changes.
    Exhaust your questions in a single questionnaire (artifact `questions`), as for an M card.
-2. Splitting, before the Go, while the card is in framing (`debussy card split --id <card> --title "…" --brief "…" --type work|quick …`, 2 to 5 sub-cards, one size per sub-card: `quick` if it
-   is S, `work` if it is M; a sub-card is not split further). Sub-cards are born with their orchestrator: give each a complete brief (its scope, its place in the whole,
-   the slice it depends on and the base branch), without relying on the unvalidated framing: the Director validates it at your Go, but work that does not depend on it may begin. A stack: slice N+1 starts from slice N's branch.
+2. Sub-cards. Create one only if its scope depends on no choice still open (`debussy card create --board <this board> --parent <card> --title "…" --brief "…" --type work|quick`, one command per sub-card;
+   an existing card is attached with `debussy card parent --id <sub-card> --to <card>`. Its size: `quick` if it is S, `work` if it is M; a sub-card has no sub-cards). Sub-cards are born with their orchestrator: give each a complete brief (its scope, its place in the whole,
+   the slice it depends on and the base branch), and tell it what the framing of the whole has already set. A stack: slice N+1 starts from slice N's branch.
    Move the card to `go`: the Director takes the « Verdict de cadrage » of the whole.
 3. According to their decision: « Go »: you have nothing to build, you follow the sub-cards (`debussy card show`, `debussy card list --board <this board>`); the core wakes you when the « En cours » gate opens, then the « Livrée » one; you move the card there.
    « Réviser le cadrage »: read their note, rewrite, redeposit; pass it on to the affected sub-cards (`debussy card tell`). « Abandonner »: move the card to `closed` and tell the sub-cards to stop.
