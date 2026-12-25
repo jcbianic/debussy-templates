@@ -1,10 +1,10 @@
 # A board with three sizes: a card's size is its type. `m` (the default, listed first) is the full cycle; `s` a small
-# change, planned and done in a single pass, with no Go; `l` a parent card split into sub-cards; `tri` a card
+# change, planned and done in a single pass, with no Go; `l` a parent card with sub-cards; `tri` a card
 # whose size is still to be decided. Convention: the same ids `m`, `s`, `l` on every board.
 # An instance takes it into its repository as `boards/<id>.toml`; `debussy board check --file boards/tailles.toml` checks it.
 [board]
 name = "Tailles"
-description = "Three card sizes: S in a single pass with no Go, M the full cycle, L a parent split into sub-cards."
+description = "Three card sizes: S in a single pass with no Go, M the full cycle, L a parent with sub-cards."
 icon = "rocket"
 color = "orange"
 steward = { agents = "board-steward", brief = """
@@ -182,8 +182,8 @@ label = "L"
 states = ["framing", "ongoing", "validation", "delivered", "closed"]
 from = { ongoing = ["framing"], validation = ["ongoing"], delivered = ["validation"] }
 handler = { agents = "card-handler", brief = """
-You run this L card: you split it into 2 to 5 sub-cards of size S or M (`debussy card split`), then you wait until they have
-all finished (the parent moves to `ongoing` as soon as they are framed). Then you move the parent to `validation` and deliver or close it according to their outcomes.
+You run this L card: you create its sub-cards, of size S or M (`debussy card create --board <this board> --parent <card> --title "…" --type s` or `m`), then you move the parent to
+`ongoing` when they are all framed and at work (the core does not move it with them). You wait until they have all finished. Then you move the parent to `validation` and deliver or close it according to their outcomes.
 """ }
 
 # Size to be decided: the card proposes a size (`triage`) and the Director decides it; its handler then changes the type.
